@@ -8,7 +8,26 @@ const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_FILE = path.join(ROOT, "data", "store.json");
 const BACKUP_FILE = path.join(ROOT, "data", "store.backup.json");
-const sessions = new Map();
+const REDIS_STORE_KEY = process.env.REDIS_STORE_KEY || "acadmictrack:store";
+const SESSION_TTL_MS = 1000 * 60 * 60 * 8;
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto
+  .createHash("sha256")
+  .update(
+    `${process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "local-dev-secret"}:acadmictrack-session`
+  )
+  .digest("hex");
+
+let redisClient = null;
+function getRedisClient() {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return null;
+  if (!redisClient) {
+    const { Redis } = require("@upstash/redis");
+    redisClient = new Redis({ url, token });
+  }
+  return redisClient;
+}
 
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
@@ -34,12 +53,30 @@ function sendError(res, status, message, details) {
   sendJson(res, status, { ok: false, message, details });
 }
 
-function readStore() {
+function readLocalStore() {
   const raw = fs.readFileSync(DATA_FILE, "utf8");
   return JSON.parse(raw);
 }
 
-function writeStore(data) {
+async function readStore() {
+  const redis = getRedisClient();
+  if (redis) {
+    const stored = await redis.get(REDIS_STORE_KEY);
+    if (stored && typeof stored === "object") return stored;
+    if (typeof stored === "string") return JSON.parse(stored);
+    const seed = readLocalStore();
+    await redis.set(REDIS_STORE_KEY, seed);
+    return seed;
+  }
+  return readLocalStore();
+}
+
+async function writeStore(data) {
+  const redis = getRedisClient();
+  if (redis) {
+    await redis.set(REDIS_STORE_KEY, data);
+    return;
+  }
   const current = fs.existsSync(DATA_FILE) ? fs.readFileSync(DATA_FILE, "utf8") : "";
   if (current) fs.writeFileSync(BACKUP_FILE, current);
   fs.writeFileSync(DATA_FILE, `${JSON.stringify(data, null, 2)}\n`, "utf8");
@@ -127,15 +164,35 @@ function getToken(req) {
   return header.slice(7);
 }
 
+function signSession(payload) {
+  const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const sig = crypto.createHmac("sha256", SESSION_SECRET).update(data).digest("base64url");
+  return `${data}.${sig}`;
+}
+
+function verifySession(token) {
+  if (!token || !token.includes(".")) return null;
+  const [data, sig] = token.split(".");
+  if (!data || !sig) return null;
+  const expected = crypto.createHmac("sha256", SESSION_SECRET).update(data).digest("base64url");
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+    if (!payload || !payload.userId || payload.expiresAt < Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
 function requireAuth(req, res) {
-  const token = getToken(req);
-  const session = sessions.get(token);
-  if (!session || session.expiresAt < Date.now()) {
-    sessions.delete(token);
+  const session = verifySession(getToken(req));
+  if (!session) {
     sendError(res, 401, "انتهت الجلسة أو لم يتم تسجيل الدخول.");
     return null;
   }
-  session.expiresAt = Date.now() + 1000 * 60 * 60 * 8;
   return session;
 }
 
@@ -197,8 +254,26 @@ async function routeApi(req, res) {
 
   try {
     if (method === "GET" && pathname === "/api/health") {
+      const redis = getRedisClient();
+      if (redis) {
+        const storage = { backend: "upstash-redis", readable: false, writable: true };
+        try {
+          await readStore();
+          storage.readable = true;
+        } catch {
+          storage.readable = false;
+        }
+        return sendJson(res, 200, {
+          ok: true,
+          message: "API يعمل بنجاح.",
+          storage,
+          time: new Date().toISOString()
+        });
+      }
+
       const storageExists = fs.existsSync(DATA_FILE);
       const storage = {
+        backend: "local-json",
         exists: storageExists,
         readable: false,
         writable: false
@@ -227,7 +302,7 @@ async function routeApi(req, res) {
     }
 
     if (method === "GET" && pathname === "/api/school") {
-      const data = readStore();
+      const data = await readStore();
       return sendJson(res, 200, { ok: true, settings: data.settings });
     }
 
@@ -235,28 +310,26 @@ async function routeApi(req, res) {
       const body = await parseBody(req);
       const username = String(body.username || "").trim();
       const password = String(body.password || "");
-      const data = readStore();
+      const data = await readStore();
       const user = data.users.find((item) => item.username === username && item.password === password);
       if (!user) return sendError(res, 401, "اسم المستخدم أو كلمة المرور غير صحيحة.");
 
-      const token = crypto.randomBytes(32).toString("hex");
-      sessions.set(token, {
+      const token = signSession({
         userId: user.id,
         username: user.username,
-        expiresAt: Date.now() + 1000 * 60 * 60 * 8
+        expiresAt: Date.now() + SESSION_TTL_MS
       });
       return sendJson(res, 200, { ok: true, token, user: publicUser(user) });
     }
 
     if (method === "POST" && pathname === "/api/logout") {
-      sessions.delete(getToken(req));
       return sendJson(res, 200, { ok: true });
     }
 
     if (method === "GET" && pathname === "/api/session") {
       const session = requireAuth(req, res);
       if (!session) return;
-      const data = readStore();
+      const data = await readStore();
       const user = data.users.find((item) => item.id === session.userId);
       return sendJson(res, 200, { ok: true, user: user ? publicUser(user) : null });
     }
@@ -264,7 +337,7 @@ async function routeApi(req, res) {
     if (method === "GET" && pathname === "/api/students/search") {
       const civilId = normalizeDigits(url.searchParams.get("civilId") || "");
       if (!civilId) return sendError(res, 400, "يرجى إدخال الرقم المدني.");
-      const data = readStore();
+      const data = await readStore();
       const student = data.students.find((item) => item.civilId === civilId);
       if (!student) return sendError(res, 404, "لم يتم العثور على طالب بهذا الرقم المدني.");
       return sendJson(res, 200, { ok: true, student: publicStudent(student, data.selections) });
@@ -277,7 +350,7 @@ async function routeApi(req, res) {
       if (!civilId) return sendError(res, 400, "الرقم المدني مطلوب.");
       if (!["علمي", "أدبي"].includes(selectedTrack)) return sendError(res, 400, "يرجى اختيار شعبة صحيحة.");
 
-      const data = readStore();
+      const data = await readStore();
       const student = data.students.find((item) => item.civilId === civilId);
       if (!student) return sendError(res, 404, "لم يتم العثور على الطالب.");
 
@@ -296,7 +369,7 @@ async function routeApi(req, res) {
       }
       student.track = selectedTrack;
       student.updatedAt = now;
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 200, { ok: true, message: "تم حفظ اختيار الشعبة بنجاح." });
     }
 
@@ -310,16 +383,16 @@ async function routeApi(req, res) {
       const logo = String(body.logo || "").trim();
       if (!schoolName) return sendError(res, 400, "اسم المدرسة مطلوب.");
       if (!logo) return sendError(res, 400, "الشعار مطلوب.");
-      const data = readStore();
+      const data = await readStore();
       data.settings = { schoolName, logo };
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 200, { ok: true, settings: data.settings });
     }
 
     if (pathname === "/api/admin/data" && method === "GET") {
       const session = requireAuth(req, res);
       if (!session) return;
-      const data = readStore();
+      const data = await readStore();
       return sendJson(res, 200, {
         ok: true,
         settings: data.settings,
@@ -332,7 +405,7 @@ async function routeApi(req, res) {
     if (pathname === "/api/students" && method === "GET") {
       const session = requireAuth(req, res);
       if (!session) return;
-      const data = readStore();
+      const data = await readStore();
       return sendJson(res, 200, { ok: true, students: data.students.map((student) => publicStudent(student, data.selections)) });
     }
 
@@ -344,14 +417,14 @@ async function routeApi(req, res) {
       const errors = validateStudent(student);
       if (errors.length) return sendError(res, 400, "يرجى تصحيح بيانات الطالب.", errors);
 
-      const data = readStore();
+      const data = await readStore();
       if (data.students.some((item) => item.civilId === student.civilId)) {
         return sendError(res, 409, "الرقم المدني موجود مسبقًا.");
       }
       const now = new Date().toISOString();
       const saved = { id: crypto.randomUUID(), ...student, createdAt: now, updatedAt: now };
       data.students.push(saved);
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 201, { ok: true, student: publicStudent(saved, data.selections) });
     }
 
@@ -360,7 +433,7 @@ async function routeApi(req, res) {
       if (!session) return;
       const body = await parseBody(req);
       const incoming = Array.isArray(body.students) ? body.students : [];
-      const data = readStore();
+      const data = await readStore();
       const now = new Date().toISOString();
       const existingIds = new Set(data.students.map((student) => student.civilId));
       const added = [];
@@ -379,7 +452,7 @@ async function routeApi(req, res) {
         added.push(saved);
       });
 
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 200, {
         ok: true,
         added: added.length,
@@ -393,7 +466,7 @@ async function routeApi(req, res) {
       const session = requireAuth(req, res);
       if (!session) return;
       const id = decodeURIComponent(studentMatch[1]);
-      const data = readStore();
+      const data = await readStore();
       const index = data.students.findIndex((student) => student.id === id);
       if (index === -1) return sendError(res, 404, "الطالب غير موجود.");
 
@@ -409,7 +482,7 @@ async function routeApi(req, res) {
           ...student,
           updatedAt: new Date().toISOString()
         };
-        writeStore(data);
+        await writeStore(data);
         return sendJson(res, 200, { ok: true, student: publicStudent(data.students[index], data.selections) });
       }
 
@@ -417,7 +490,7 @@ async function routeApi(req, res) {
         const civilId = data.students[index].civilId;
         data.students.splice(index, 1);
         data.selections = data.selections.filter((item) => item.civilId !== civilId);
-        writeStore(data);
+        await writeStore(data);
         return sendJson(res, 200, { ok: true });
       }
     }
@@ -425,17 +498,17 @@ async function routeApi(req, res) {
     if (pathname === "/api/students" && method === "DELETE") {
       const session = requireAuth(req, res);
       if (!session) return;
-      const data = readStore();
+      const data = await readStore();
       data.students = [];
       data.selections = [];
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 200, { ok: true });
     }
 
     if (pathname === "/api/users" && method === "GET") {
       const session = requireAuth(req, res);
       if (!session) return;
-      const data = readStore();
+      const data = await readStore();
       return sendJson(res, 200, { ok: true, users: data.users.map(publicUser) });
     }
 
@@ -449,12 +522,12 @@ async function routeApi(req, res) {
       if (!username || !password || !fullName) return sendError(res, 400, "الاسم الكامل واسم المستخدم وكلمة المرور مطلوبة.");
       if (password.length < 4) return sendError(res, 400, "كلمة المرور يجب أن تكون 4 أحرف على الأقل.");
 
-      const data = readStore();
+      const data = await readStore();
       if (data.users.some((user) => user.username === username)) return sendError(res, 409, "اسم المستخدم موجود مسبقًا.");
       const now = new Date().toISOString();
       const user = { id: crypto.randomUUID(), username, password, fullName, role: "admin", createdAt: now, updatedAt: now };
       data.users.push(user);
-      writeStore(data);
+      await writeStore(data);
       return sendJson(res, 201, { ok: true, user: publicUser(user) });
     }
 
@@ -463,7 +536,7 @@ async function routeApi(req, res) {
       const session = requireAuth(req, res);
       if (!session) return;
       const id = decodeURIComponent(userMatch[1]);
-      const data = readStore();
+      const data = await readStore();
       const index = data.users.findIndex((user) => user.id === id);
       if (index === -1) return sendError(res, 404, "المستخدم غير موجود.");
 
@@ -485,14 +558,14 @@ async function routeApi(req, res) {
           password: password || data.users[index].password,
           updatedAt: new Date().toISOString()
         };
-        writeStore(data);
+        await writeStore(data);
         return sendJson(res, 200, { ok: true, user: publicUser(data.users[index]) });
       }
 
       if (method === "DELETE") {
         if (data.users.length === 1) return sendError(res, 400, "لا يمكن حذف آخر مستخدم في النظام.");
         data.users.splice(index, 1);
-        writeStore(data);
+        await writeStore(data);
         return sendJson(res, 200, { ok: true });
       }
     }
@@ -513,6 +586,10 @@ const server = http.createServer((req, res) => {
   routeStatic(req, res);
 });
 
-server.listen(PORT, () => {
-  console.log(`School branch selector is running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`School branch selector is running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = { routeApi, routeStatic, server };

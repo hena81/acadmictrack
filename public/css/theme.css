@@ -1,0 +1,176 @@
+:root {
+  --bg-canvas: #f4f6f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf1ef;
+  --ink: #112221;
+  --ink-secondary: #435755;
+  --ink-muted: #667876;
+  --line: #d9e1de;
+  --line-strong: #c4cfcb;
+
+  --science: #0d6b62;
+  --science-hover: #09554e;
+  --science-soft: #e6f3f1;
+  --science-border: #b6dbd6;
+
+  --arts: #b4690e;
+  --arts-hover: #965609;
+  --arts-soft: #fcf3e6;
+  --arts-border: #ebd1ab;
+
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecdca;
+
+  --shadow-card: 0 1px 2px rgba(17, 34, 33, 0.04), 0 8px 24px -12px rgba(17, 34, 33, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(13, 107, 98, 0.16);
+}
+
+html {
+  font-family: "IBM Plex Sans Arabic", "Tahoma", "Arial", sans-serif;
+  color: var(--ink);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+}
+
+.academic-canvas {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(rgba(13, 107, 98, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Accessible focus */
+:focus-visible {
+  outline: 2px solid var(--science);
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--science) !important;
+  box-shadow: var(--shadow-focus) !important;
+  outline: none;
+}
+
+/* Track selector cards on student portal */
+.track-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 1rem 1.125rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg-surface);
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.track-card:hover {
+  border-color: var(--line-strong);
+  background: #fafcfb;
+}
+
+.track-card[data-track="علمي"][aria-pressed="true"] {
+  border-color: var(--science);
+  background: var(--science-soft);
+  box-shadow: 0 0 0 3px rgba(13, 107, 98, 0.12);
+}
+
+.track-card[data-track="أدبي"][aria-pressed="true"] {
+  border-color: var(--arts);
+  background: var(--arts-soft);
+  box-shadow: 0 0 0 3px rgba(180, 105, 14, 0.12);
+}
+
+.track-card .track-check {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--line-strong);
+  background: #fff;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 160ms ease;
+}
+
+.track-card[data-track="علمي"][aria-pressed="true"] .track-check {
+  border-color: var(--science);
+  background: var(--science);
+  color: #fff;
+}
+
+.track-card[data-track="أدبي"][aria-pressed="true"] .track-check {
+  border-color: var(--arts);
+  background: var(--arts);
+  color: #fff;
+}
+
+/* Dashboard tab pill container */
+.tab-rail {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 5px;
+}
+
+/* Single calm entrance for main portal card */
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: surface-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle horizontal scrollbar hiding for nav strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+  .track-card,
+  .track-card .track-check {
+    transition: none;
+  }
+}

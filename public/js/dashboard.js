@@ -75,8 +75,8 @@ function activateTab(tab) {
   $$(".tab-button").forEach((button) => {
     const active = button.dataset.tab === tab;
     button.className = active
-      ? "tab-button inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-teal-700 bg-teal-700 px-4 font-bold text-white shadow-sm transition"
-      : "tab-button inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 font-bold text-slate-700 shadow-sm transition hover:border-teal-300";
+      ? "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#0d6b62] shadow-sm transition"
+      : "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-[#526563] transition hover:text-[#112221]";
   });
   clearAlert($("#dashboardAlert"));
   window.lucide?.createIcons();
@@ -196,20 +196,20 @@ function renderStudents() {
   $("#studentsCount").textContent = `${rows.length} طالب`;
   $("#studentsTable").innerHTML = rows.length
     ? rows.map((student) => `
-      <tr class="hover:bg-slate-50">
-        <td class="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">${escapeHtml(student.civilId)}</td>
-        <td class="min-w-48 px-4 py-3">${escapeHtml(student.name)}</td>
-        <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.grade)}</td>
-        <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.section)}</td>
+      <tr class="transition hover:bg-[#f8faf9]">
+        <td class="tabular-nums whitespace-nowrap px-4 py-3 font-semibold text-[#112221]">${escapeHtml(student.civilId)}</td>
+        <td class="min-w-48 px-4 py-3 text-[#112221]">${escapeHtml(student.name)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#435755]">${escapeHtml(student.grade)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#435755]">${escapeHtml(student.section)}</td>
         <td class="whitespace-nowrap px-4 py-3">${trackBadge(student.selectedTrack || "-")}</td>
         <td class="whitespace-nowrap px-4 py-3">
           <div class="flex items-center gap-2">
-            <button data-action="edit" data-id="${student.id}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-3 font-bold text-sky-800 hover:bg-sky-100">
-              <i data-lucide="pencil" class="h-4 w-4"></i>
+            <button data-action="edit" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+              <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
               تعديل
             </button>
-            <button data-action="delete" data-id="${student.id}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 font-bold text-rose-800 hover:bg-rose-100">
-              <i data-lucide="trash" class="h-4 w-4"></i>
+            <button data-action="delete" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+              <i data-lucide="trash" class="h-3.5 w-3.5"></i>
               حذف
             </button>
           </div>
@@ -236,16 +236,28 @@ function renderStudentStats() {
   $("#statLiteraryStudents").textContent = literary;
   $("#statUnselectedStudents").textContent = unselected;
   $("#statLiteraryToScientific").textContent = literaryToScientific;
+
+  const sciPct = total > 0 ? ((scientific / total) * 100) : 0;
+  const litPct = total > 0 ? ((literary / total) * 100) : 0;
+  const unsPct = total > 0 ? ((unselected / total) * 100) : 0;
+
+  if ($("#barScientific")) $("#barScientific").style.width = `${sciPct.toFixed(1)}%`;
+  if ($("#barLiterary")) $("#barLiterary").style.width = `${litPct.toFixed(1)}%`;
+  if ($("#barUnselected")) $("#barUnselected").style.width = `${unsPct.toFixed(1)}%`;
+
+  if ($("#distScientificPct")) $("#distScientificPct").textContent = `${sciPct.toFixed(1)}%`;
+  if ($("#distLiteraryPct")) $("#distLiteraryPct").textContent = `${litPct.toFixed(1)}%`;
+  if ($("#distUnselectedPct")) $("#distUnselectedPct").textContent = `${unsPct.toFixed(1)}%`;
 }
 
 function trackBadge(value) {
   const text = value || "-";
   const color = text === "علمي"
-    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+    ? "bg-[#e6f3f1] text-[#0d6b62] border-[#b6dbd6]"
     : text === "أدبي"
-      ? "bg-amber-50 text-amber-900 border-amber-200"
-      : "bg-slate-50 text-slate-600 border-slate-200";
-  return `<span class="inline-flex rounded-full border px-3 py-1 text-xs font-bold ${color}">${escapeHtml(text)}</span>`;
+      ? "bg-[#fcf3e6] text-[#b4690e] border-[#ebd1ab]"
+      : "bg-[#f4f6f5] text-[#667876] border-[#d9e1de]";
+  return `<span class="inline-flex rounded-full border px-3 py-0.5 text-xs font-semibold ${color}">${escapeHtml(text)}</span>`;
 }
 
 function handleStudentTableClick(event) {

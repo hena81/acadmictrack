@@ -14,5 +14,8 @@
     "tailwind"
   ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@upstash/redis": "^1.41.1"
+  }
 }

@@ -61,15 +61,15 @@ function setToken(token) {
 function showAlert(target, type, message, details = []) {
   if (!target) return;
   const palette = {
-    success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    error: "border-rose-200 bg-rose-50 text-rose-800",
-    info: "border-sky-200 bg-sky-50 text-sky-800",
-    warning: "border-amber-200 bg-amber-50 text-amber-900"
+    success: "border-[#b6dbd6] bg-[#e6f3f1] text-[#09554e]",
+    error: "border-[#fecdca] bg-[#fef3f2] text-[#b42318]",
+    info: "border-[#d9e1de] bg-[#f8faf9] text-[#435755]",
+    warning: "border-[#ebd1ab] bg-[#fcf3e6] text-[#965609]"
   };
   const detailList = Array.isArray(details) && details.length
     ? `<ul class="mt-2 list-disc space-y-1 pr-5 text-sm">${details.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
     : "";
-  target.innerHTML = `<div class="rounded-lg border px-4 py-3 text-sm shadow-sm ${palette[type] || palette.info}">${escapeHtml(message)}${detailList}</div>`;
+  target.innerHTML = `<div class="rounded-xl border px-4 py-3 text-sm font-medium ${palette[type] || palette.info}">${escapeHtml(message)}${detailList}</div>`;
 }
 
 function clearAlert(target) {
