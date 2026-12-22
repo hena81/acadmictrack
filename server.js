@@ -8,25 +8,37 @@ const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_FILE = path.join(ROOT, "data", "store.json");
 const BACKUP_FILE = path.join(ROOT, "data", "store.backup.json");
-const REDIS_STORE_KEY = process.env.REDIS_STORE_KEY || "acadmictrack:store";
+const BLOB_STORE_PATH = process.env.BLOB_STORE_PATH || "data/store.json";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8;
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto
   .createHash("sha256")
   .update(
-    `${process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "local-dev-secret"}:acadmictrack-session`
+    `${process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN || "local-dev-secret"}:acadmictrack-session`
   )
   .digest("hex");
 
-let redisClient = null;
-function getRedisClient() {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return null;
-  if (!redisClient) {
-    const { Redis } = require("@upstash/redis");
-    redisClient = new Redis({ url, token });
+function useVercelBlob() {
+  return Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+}
+
+async function readStreamToString(stream) {
+  if (!stream) return "";
+  if (typeof stream.text === "function") return stream.text();
+  const reader = stream.getReader ? stream.getReader() : null;
+  if (reader) {
+    const chunks = [];
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(Buffer.from(value));
+    }
+    return Buffer.concat(chunks).toString("utf8");
   }
-  return redisClient;
+  const chunks = [];
+  for await (const chunk of stream) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 const mimeTypes = {
@@ -59,22 +71,38 @@ function readLocalStore() {
 }
 
 async function readStore() {
-  const redis = getRedisClient();
-  if (redis) {
-    const stored = await redis.get(REDIS_STORE_KEY);
-    if (stored && typeof stored === "object") return stored;
-    if (typeof stored === "string") return JSON.parse(stored);
+  if (useVercelBlob()) {
+    const { get, put } = require("@vercel/blob");
+    try {
+      const result = await get(BLOB_STORE_PATH, { access: "private", useCache: false });
+      if (result && result.statusCode === 200 && result.stream) {
+        const text = await readStreamToString(result.stream);
+        if (text) return JSON.parse(text);
+      }
+    } catch (error) {
+      if (error && error.name !== "BlobNotFoundError" && error.status !== 404) {
+        throw error;
+      }
+    }
     const seed = readLocalStore();
-    await redis.set(REDIS_STORE_KEY, seed);
+    await put(BLOB_STORE_PATH, `${JSON.stringify(seed, null, 2)}\n`, {
+      access: "private",
+      allowOverwrite: true,
+      contentType: "application/json"
+    });
     return seed;
   }
   return readLocalStore();
 }
 
 async function writeStore(data) {
-  const redis = getRedisClient();
-  if (redis) {
-    await redis.set(REDIS_STORE_KEY, data);
+  if (useVercelBlob()) {
+    const { put } = require("@vercel/blob");
+    await put(BLOB_STORE_PATH, `${JSON.stringify(data, null, 2)}\n`, {
+      access: "private",
+      allowOverwrite: true,
+      contentType: "application/json"
+    });
     return;
   }
   const current = fs.existsSync(DATA_FILE) ? fs.readFileSync(DATA_FILE, "utf8") : "";
@@ -254,14 +282,14 @@ async function routeApi(req, res) {
 
   try {
     if (method === "GET" && pathname === "/api/health") {
-      const redis = getRedisClient();
-      if (redis) {
-        const storage = { backend: "upstash-redis", readable: false, writable: true };
+      if (useVercelBlob()) {
+        const storage = { backend: "vercel-blob", readable: false, writable: true };
         try {
           await readStore();
           storage.readable = true;
-        } catch {
+        } catch (error) {
           storage.readable = false;
+          storage.error = error.message;
         }
         return sendJson(res, 200, {
           ok: true,
