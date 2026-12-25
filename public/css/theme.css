@@ -3,18 +3,18 @@
   --bg-surface: #ffffff;
   --bg-subtle: #edf1ef;
   --ink: #112221;
-  --ink-secondary: #435755;
-  --ink-muted: #667876;
-  --line: #d9e1de;
-  --line-strong: #c4cfcb;
+  --ink-secondary: #3b4f4d;
+  --ink-muted: #526563;
+  --line: #d5dedb;
+  --line-strong: #b9c6c2;
 
   --science: #0d6b62;
   --science-hover: #09554e;
   --science-soft: #e6f3f1;
   --science-border: #b6dbd6;
 
-  --arts: #b4690e;
-  --arts-hover: #965609;
+  --arts: #a15c0b;
+  --arts-hover: #834b09;
   --arts-soft: #fcf3e6;
   --arts-border: #ebd1ab;
 
@@ -23,20 +23,35 @@
   --danger-border: #fecdca;
 
   --shadow-card: 0 1px 2px rgba(17, 34, 33, 0.04), 0 8px 24px -12px rgba(17, 34, 33, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(13, 107, 98, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(13, 107, 98, 0.18);
 }
 
 html {
   font-family: "IBM Plex Sans Arabic", "Tahoma", "Arial", sans-serif;
   color: var(--ink);
   background-color: var(--bg-canvas);
+  scroll-padding-top: 6.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: rgba(13, 107, 98, 0.12);
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--ink);
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 .academic-canvas {
@@ -50,6 +65,29 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Skip navigation link for keyboard & screen reader users */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--science);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(17, 34, 33, 0.22);
+  transform: translateY(-200%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 /* Surfaces */
 .surface-card {
   background: var(--bg-surface);
@@ -58,18 +96,19 @@ body {
   box-shadow: var(--shadow-card);
 }
 
-/* Accessible focus */
+/* Accessible focus: visible for keyboard users, clean on mouse click */
 :focus-visible {
   outline: 2px solid var(--science);
   outline-offset: 2px;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--science) !important;
-  box-shadow: var(--shadow-focus) !important;
-  outline: none;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--science);
+  box-shadow: var(--shadow-focus);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 
 /* Track selector cards on student portal */
@@ -96,13 +135,13 @@ textarea:focus {
 .track-card[data-track="علمي"][aria-pressed="true"] {
   border-color: var(--science);
   background: var(--science-soft);
-  box-shadow: 0 0 0 3px rgba(13, 107, 98, 0.12);
+  box-shadow: 0 0 0 3px rgba(13, 107, 98, 0.14);
 }
 
 .track-card[data-track="أدبي"][aria-pressed="true"] {
   border-color: var(--arts);
   background: var(--arts-soft);
-  box-shadow: 0 0 0 3px rgba(180, 105, 14, 0.12);
+  box-shadow: 0 0 0 3px rgba(161, 92, 11, 0.14);
 }
 
 .track-card .track-check {
@@ -117,7 +156,7 @@ textarea:focus {
   background: #fff;
   color: transparent;
   flex-shrink: 0;
-  transition: all 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
 .track-card[data-track="علمي"][aria-pressed="true"] .track-check {
@@ -140,6 +179,61 @@ textarea:focus {
   padding: 5px;
 }
 
+/* Filter chips for students table */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.125rem;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--science);
+  background: var(--science);
+  color: #ffffff;
+}
+
+.filter-chip[data-filter="أدبي"][aria-pressed="true"] {
+  border-color: var(--arts);
+  background: var(--arts);
+  color: #ffffff;
+}
+
+.filter-chip[data-filter="unselected"][aria-pressed="true"] {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.filter-chip .chip-count {
+  font-variant-numeric: tabular-nums;
+  padding: 0.0625rem 0.4rem;
+  border-radius: 9999px;
+  background: rgba(17, 34, 33, 0.07);
+  font-size: 0.6875rem;
+}
+
+.filter-chip[aria-pressed="true"] .chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
 /* Single calm entrance for main portal card */
 @keyframes surface-enter {
   from {
@@ -156,6 +250,28 @@ textarea:focus {
   animation: surface-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Subtle spinner for loading buttons */
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: ui-spin 650ms linear infinite;
+  flex-shrink: 0;
+}
+
+/* Alert entry */
+.alert-enter {
+  animation: surface-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Subtle horizontal scrollbar hiding for nav strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -166,11 +282,20 @@ textarea:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-enter {
+  .animate-enter,
+  .alert-enter,
+  .ui-spinner {
     animation: none;
   }
+  .skip-link,
   .track-card,
-  .track-card .track-check {
+  .track-card .track-check,
+  .filter-chip {
     transition: none;
+  }
+  #barScientific,
+  #barLiterary,
+  #barUnselected {
+    transition: none !important;
   }
 }

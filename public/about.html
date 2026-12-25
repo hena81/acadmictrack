@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f5" />
     <title>عن المشروع ودليل الاستخدام | نظام اختيار الشعبة الدراسية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +23,7 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261222" />
+    <link rel="stylesheet" href="css/theme.css?v=20261225" />
     <style>
       @media print {
         header, nav, footer, .no-print {
@@ -42,13 +43,14 @@
     </style>
   </head>
   <body class="academic-canvas min-h-screen font-sans text-[#112221] antialiased selection:bg-[#0d6b62] selection:text-white">
+    <a href="#main-content" class="skip-link no-print">تخطي إلى المحتوى الرئيسي</a>
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 border-b border-[#d9e1de] bg-white/90 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-[#d5dedb] bg-white/90 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="index.html" class="flex min-w-0 items-center gap-3">
-          <img class="school-logo h-11 w-11 shrink-0 rounded-xl border border-[#d9e1de] bg-white object-contain p-1" src="assets/logo.svg" alt="شعار المدرسة" />
+        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-xl">
+          <img class="school-logo h-11 w-11 shrink-0 rounded-xl border border-[#d5dedb] bg-white object-contain p-1" width="44" height="44" src="assets/logo.svg" alt="شعار المدرسة" />
           <div class="min-w-0">
-            <h1 class="school-name truncate text-base font-bold text-[#112221] sm:text-lg">مدرسة المستقبل الثانوية</h1>
+            <h1 class="school-name truncate text-base font-bold text-[#112221] sm:text-lg"></h1>
             <p class="truncate text-xs text-[#667876]">التوثيق ودليل الاستخدام</p>
           </div>
         </a>
@@ -82,7 +84,7 @@
       </nav>
     </header>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <main id="main-content" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <!-- Hero -->
       <section id="overview" class="animate-enter mb-16 scroll-mt-32">
         <div class="relative overflow-hidden rounded-2xl bg-[#0b4f49] p-7 text-white sm:p-10 lg:p-12">
@@ -565,14 +567,14 @@
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex items-center gap-2.5">
           <img class="school-logo h-7 w-7 rounded-lg border border-[#d9e1de] object-contain p-0.5" src="assets/logo.svg" alt="شعار المدرسة" />
-          <span class="school-name font-semibold text-[#112221]">مدرسة المستقبل الثانوية</span>
+          <span class="school-name font-semibold text-[#112221]"></span>
           <span>— نظام اختيار الشعبة الدراسية</span>
         </div>
         <p>مشروع تقني تعليمي مدعوم بالذكاء الاصطناعي</p>
       </div>
     </footer>
 
-    <script src="js/shared.js?v=20260510"></script>
+    <script src="js/shared.js?v=20261225"></script>
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
         window.lucide?.createIcons();

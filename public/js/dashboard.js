@@ -1,8 +1,11 @@
+const ALLOWED_TABS = ["settings", "students", "users"];
+
 const dashboard = {
   settings: null,
   students: [],
   users: [],
-  activeTab: "settings"
+  activeTab: "settings",
+  trackFilter: "all"
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -12,14 +15,45 @@ document.addEventListener("DOMContentLoaded", async () => {
     await requireAdminSession();
     await loadDashboard();
     bindEvents();
-    activateTab("settings");
+    const initialTab = getInitialTabFromUrl();
+    activateTab(initialTab, { updateUrl: false });
   } catch (error) {
     if (error.message !== "no_session") showAlert($("#dashboardAlert"), "error", "تعذر تحميل لوحة التحكم.");
   }
 });
 
+function getInitialTabFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const tab = params.get("tab");
+  return ALLOWED_TABS.includes(tab) ? tab : "settings";
+}
+
 function bindEvents() {
-  $$(".tab-button").forEach((button) => button.addEventListener("click", () => activateTab(button.dataset.tab)));
+  const tabButtons = $$(".tab-button");
+  tabButtons.forEach((button, index) => {
+    button.addEventListener("click", () => activateTab(button.dataset.tab));
+    button.addEventListener("keydown", (event) => {
+      // RTL arrow key navigation for accessible tablist
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const dir = event.key === "ArrowLeft" ? 1 : -1;
+        const nextIndex = (index + dir + tabButtons.length) % tabButtons.length;
+        const nextBtn = tabButtons[nextIndex];
+        activateTab(nextBtn.dataset.tab);
+        nextBtn.focus();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        activateTab(tabButtons[0].dataset.tab);
+        tabButtons[0].focus();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        const last = tabButtons[tabButtons.length - 1];
+        activateTab(last.dataset.tab);
+        last.focus();
+      }
+    });
+  });
+
   $("#logoutButton").addEventListener("click", logout);
   $("#settingsForm").addEventListener("submit", saveSettings);
   $("#logoFileInput").addEventListener("change", handleLogoFile);
@@ -33,6 +67,16 @@ function bindEvents() {
   $("#deleteAllStudents").addEventListener("click", deleteAllStudents);
   $("#exportStudents").addEventListener("click", exportStudents);
   $("#excelInput").addEventListener("change", importStudentsFromExcel);
+
+  $$(".filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      dashboard.trackFilter = chip.dataset.filter || "all";
+      $$(".filter-chip").forEach((item) => {
+        item.setAttribute("aria-pressed", item.dataset.filter === dashboard.trackFilter ? "true" : "false");
+      });
+      renderStudents();
+    });
+  });
 
   $("#userForm").addEventListener("submit", saveUser);
   $("#cancelUserEdit").addEventListener("click", resetUserForm);
@@ -67,17 +111,27 @@ function updateSettingsPreview() {
   $("#logoPreview").src = $("#logoInput").value || "assets/logo.svg";
 }
 
-function activateTab(tab) {
-  dashboard.activeTab = tab;
+function activateTab(tab, options = { updateUrl: true }) {
+  const targetTab = ALLOWED_TABS.includes(tab) ? tab : "settings";
+  dashboard.activeTab = targetTab;
   $$(".tab-panel").forEach((panel) => panel.classList.add("hidden"));
-  $(`#${tab}Tab`).classList.remove("hidden");
+  $(`#${targetTab}Tab`).classList.remove("hidden");
 
   $$(".tab-button").forEach((button) => {
-    const active = button.dataset.tab === tab;
+    const active = button.dataset.tab === targetTab;
+    button.setAttribute("aria-selected", active ? "true" : "false");
+    button.setAttribute("tabindex", active ? "0" : "-1");
     button.className = active
       ? "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#0d6b62] shadow-sm transition"
       : "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-[#526563] transition hover:text-[#112221]";
   });
+
+  if (options.updateUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", targetTab);
+    window.history.replaceState({}, "", url);
+  }
+
   clearAlert($("#dashboardAlert"));
   window.lucide?.createIcons();
 }
@@ -112,11 +166,13 @@ async function saveSettings(event) {
   const payload = formToObject(event.currentTarget);
   if (!payload.schoolName || !payload.logo) {
     showAlert(alertBox, "warning", "اسم المدرسة والشعار مطلوبان.");
+    if (!payload.schoolName) $("#schoolNameInput")?.focus();
+    else $("#logoInput")?.focus();
     return;
   }
 
   const button = $("#settingsButton");
-  setButtonLoading(button, true, "جارٍ الحفظ...");
+  setButtonLoading(button, true, "جارٍ الحفظ…");
   try {
     const data = await requestJson("/api/settings", {
       method: "PUT",
@@ -151,7 +207,7 @@ async function saveStudent(event) {
 
   const editing = Boolean(payload.id);
   const button = $("#studentButton");
-  setButtonLoading(button, true, "جارٍ الحفظ...");
+  setButtonLoading(button, true, "جارٍ الحفظ…");
   try {
     await requestJson(editing ? `/api/students/${encodeURIComponent(payload.id)}` : "/api/students", {
       method: editing ? "PUT" : "POST",
@@ -184,39 +240,72 @@ async function refreshStudents() {
   renderStudents();
 }
 
+function clearStudentFilters() {
+  const searchInput = $("#studentSearch");
+  if (searchInput) searchInput.value = "";
+  dashboard.trackFilter = "all";
+  $$(".filter-chip").forEach((item) => {
+    item.setAttribute("aria-pressed", item.dataset.filter === "all" ? "true" : "false");
+  });
+  renderStudents();
+  searchInput?.focus();
+}
+
 function renderStudents() {
   renderStudentStats();
 
   const query = normalizeDigits($("#studentSearch")?.value || "").toLowerCase();
   const rows = dashboard.students.filter((student) => {
+    const matchesFilter = dashboard.trackFilter === "all"
+      ? true
+      : dashboard.trackFilter === "unselected"
+        ? !["علمي", "أدبي"].includes(student.selectedTrack)
+        : student.selectedTrack === dashboard.trackFilter;
+
+    if (!matchesFilter) return false;
+    if (!query) return true;
+
     const haystack = `${student.civilId} ${student.name} ${student.grade} ${student.section} ${student.selectedTrack}`.toLowerCase();
     return haystack.includes(query);
   });
 
-  $("#studentsCount").textContent = `${rows.length} طالب`;
+  const hasFilters = Boolean(query) || dashboard.trackFilter !== "all";
+  $("#studentsCount").textContent = hasFilters
+    ? `${rows.length} من ${dashboard.students.length}`
+    : `${rows.length} طالب`;
+
   $("#studentsTable").innerHTML = rows.length
     ? rows.map((student) => `
       <tr class="transition hover:bg-[#f8faf9]">
         <td class="tabular-nums whitespace-nowrap px-4 py-3 font-semibold text-[#112221]">${escapeHtml(student.civilId)}</td>
         <td class="min-w-48 px-4 py-3 text-[#112221]">${escapeHtml(student.name)}</td>
-        <td class="whitespace-nowrap px-4 py-3 text-[#435755]">${escapeHtml(student.grade)}</td>
-        <td class="whitespace-nowrap px-4 py-3 text-[#435755]">${escapeHtml(student.section)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(student.grade)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(student.section)}</td>
         <td class="whitespace-nowrap px-4 py-3">${trackBadge(student.selectedTrack || "-")}</td>
         <td class="whitespace-nowrap px-4 py-3">
           <div class="flex items-center gap-2">
-            <button data-action="edit" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
-              <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+            <button type="button" data-action="edit" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+              <i data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>
               تعديل
             </button>
-            <button data-action="delete" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
-              <i data-lucide="trash" class="h-3.5 w-3.5"></i>
+            <button type="button" data-action="delete" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+              <i data-lucide="trash" class="h-3.5 w-3.5" aria-hidden="true"></i>
               حذف
             </button>
           </div>
         </td>
       </tr>
     `).join("")
-    : `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">لا توجد بيانات طلاب.</td></tr>`;
+    : `
+      <tr>
+        <td colspan="6" class="px-4 py-10 text-center">
+          <p class="text-sm font-medium text-[#526563]">
+            ${hasFilters ? "لا توجد نتائج مطابقة للبحث أو التصفية الحالية." : "لا توجد بيانات طلاب بعد. يمكنك إضافة طالب أو استيراد ملف Excel."}
+          </p>
+          ${hasFilters ? `<button type="button" data-action="clear-filters" class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#d5dedb] bg-white px-4 text-xs font-semibold text-[#0d6b62] transition hover:border-[#0d6b62] hover:bg-[#e6f3f1]">إعادة ضبط التصفية</button>` : ""}
+        </td>
+      </tr>
+    `;
   window.lucide?.createIcons();
 }
 
@@ -237,6 +326,11 @@ function renderStudentStats() {
   $("#statUnselectedStudents").textContent = unselected;
   $("#statLiteraryToScientific").textContent = literaryToScientific;
 
+  if ($("#filterCountAll")) $("#filterCountAll").textContent = total;
+  if ($("#filterCountScientific")) $("#filterCountScientific").textContent = scientific;
+  if ($("#filterCountLiterary")) $("#filterCountLiterary").textContent = literary;
+  if ($("#filterCountUnselected")) $("#filterCountUnselected").textContent = unselected;
+
   const sciPct = total > 0 ? ((scientific / total) * 100) : 0;
   const litPct = total > 0 ? ((literary / total) * 100) : 0;
   const unsPct = total > 0 ? ((unselected / total) * 100) : 0;
@@ -255,14 +349,18 @@ function trackBadge(value) {
   const color = text === "علمي"
     ? "bg-[#e6f3f1] text-[#0d6b62] border-[#b6dbd6]"
     : text === "أدبي"
-      ? "bg-[#fcf3e6] text-[#b4690e] border-[#ebd1ab]"
-      : "bg-[#f4f6f5] text-[#667876] border-[#d9e1de]";
+      ? "bg-[#fcf3e6] text-[#834b09] border-[#ebd1ab]"
+      : "bg-[#f4f6f5] text-[#526563] border-[#d5dedb]";
   return `<span class="inline-flex rounded-full border px-3 py-0.5 text-xs font-semibold ${color}">${escapeHtml(text)}</span>`;
 }
 
 function handleStudentTableClick(event) {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
+  if (button.dataset.action === "clear-filters") {
+    clearStudentFilters();
+    return;
+  }
   const student = dashboard.students.find((item) => item.id === button.dataset.id);
   if (!student) return;
   if (button.dataset.action === "edit") editStudent(student);
@@ -414,7 +512,7 @@ async function saveUser(event) {
   }
 
   const button = $("#userButton");
-  setButtonLoading(button, true, "جارٍ الحفظ...");
+  setButtonLoading(button, true, "جارٍ الحفظ…");
   try {
     await requestJson(editing ? `/api/users/${encodeURIComponent(payload.id)}` : "/api/users", {
       method: editing ? "PUT" : "POST",
@@ -442,27 +540,27 @@ function renderUsers() {
   $("#usersCount").textContent = `${dashboard.users.length} مستخدم`;
   $("#usersTable").innerHTML = dashboard.users.length
     ? dashboard.users.map((user) => `
-      <tr class="hover:bg-slate-50">
-        <td class="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">${escapeHtml(user.fullName)}</td>
-        <td class="whitespace-nowrap px-4 py-3">${escapeHtml(user.username)}</td>
+      <tr class="transition hover:bg-[#f8faf9]">
+        <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#112221]">${escapeHtml(user.fullName)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(user.username)}</td>
         <td class="whitespace-nowrap px-4 py-3">
-          <span class="inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">${escapeHtml(user.role || "admin")}</span>
+          <span class="inline-flex rounded-full border border-[#b6dbd6] bg-[#e6f3f1] px-3 py-0.5 text-xs font-semibold text-[#0d6b62]">${escapeHtml(user.role || "admin")}</span>
         </td>
         <td class="whitespace-nowrap px-4 py-3">
           <div class="flex items-center gap-2">
-            <button data-action="edit" data-id="${user.id}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-3 font-bold text-sky-800 hover:bg-sky-100">
-              <i data-lucide="pencil" class="h-4 w-4"></i>
+            <button type="button" data-action="edit" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+              <i data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>
               تعديل
             </button>
-            <button data-action="delete" data-id="${user.id}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 font-bold text-rose-800 hover:bg-rose-100">
-              <i data-lucide="trash" class="h-4 w-4"></i>
+            <button type="button" data-action="delete" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+              <i data-lucide="trash" class="h-3.5 w-3.5" aria-hidden="true"></i>
               حذف
             </button>
           </div>
         </td>
       </tr>
     `).join("")
-    : `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">لا يوجد مستخدمون.</td></tr>`;
+    : `<tr><td colspan="4" class="px-4 py-10 text-center text-sm font-medium text-[#526563]">لا يوجد مستخدمون.</td></tr>`;
   window.lucide?.createIcons();
 }
 

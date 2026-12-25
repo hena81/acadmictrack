@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f5" />
     <title>تسجيل دخول الإدارة</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,21 +23,24 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261222" />
+    <link rel="stylesheet" href="css/theme.css?v=20261225" />
   </head>
   <body class="min-h-screen font-sans text-[#112221]">
+    <a href="#main-content" class="skip-link">تخطي إلى نموذج تسجيل الدخول</a>
+
     <main class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       <!-- Right (RTL start): Academic brand panel -->
       <aside class="relative hidden overflow-hidden bg-[#0b4f49] p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div
           class="pointer-events-none absolute inset-0 opacity-20"
           style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 26px 26px;"
+          aria-hidden="true"
         ></div>
         <div class="relative z-10 flex items-center gap-3.5">
-          <img class="school-logo h-14 w-14 rounded-2xl border border-white/20 bg-white object-contain p-1.5" src="assets/logo.svg" alt="شعار المدرسة" />
+          <img class="school-logo h-14 w-14 rounded-2xl border border-white/20 bg-white object-contain p-1.5" width="56" height="56" src="assets/logo.svg" alt="شعار المدرسة" />
           <div>
             <h1 class="school-name text-xl font-bold text-white"></h1>
-            <p class="text-sm text-[#b6dbd6]">نظام اختيار الشعبة الدراسية</p>
+            <p class="text-sm text-[#c8e6e2]">نظام اختيار الشعبة الدراسية</p>
           </div>
         </div>
 
@@ -44,14 +48,14 @@
           <h2 class="text-3xl font-bold leading-snug text-white">
             إدارة دقيقة لاختيارات الطلاب وتوزيع المسارات
           </h2>
-          <p class="text-sm leading-7 text-[#d1e9e5]">
+          <p class="text-sm leading-7 text-[#d8ece9]">
             تابع نسب الإقبال بين الشعبتين العلمية والأدبية، واستورد قوائم الطلاب من Excel أو صدّر التقارير مباشرة من لوحة التحكم.
           </p>
         </div>
 
-        <div class="relative z-10 flex items-center gap-5 text-xs text-[#b6dbd6]">
+        <div class="relative z-10 flex items-center gap-5 text-xs text-[#c8e6e2]">
           <a href="index.html" class="inline-flex items-center gap-1.5 transition hover:text-white">
-            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
             العودة إلى بوابة الطالب
           </a>
           <a href="about.html" class="transition hover:text-white">دليل الاستخدام</a>
@@ -59,57 +63,74 @@
       </aside>
 
       <!-- Left (RTL end): Login form -->
-      <section class="academic-canvas flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
+      <section id="main-content" class="academic-canvas flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
         <div class="animate-enter mx-auto w-full max-w-md">
           <a href="index.html" class="mb-7 flex items-center gap-3 lg:hidden">
-            <img class="school-logo h-12 w-12 rounded-xl border border-[#d9e1de] bg-white object-contain p-1" src="assets/logo.svg" alt="شعار المدرسة" />
+            <img class="school-logo h-12 w-12 rounded-xl border border-[#d5dedb] bg-white object-contain p-1" width="48" height="48" src="assets/logo.svg" alt="شعار المدرسة" />
             <div>
-              <h1 class="school-name text-lg font-bold text-[#112221]">مدرسة المستقبل الثانوية</h1>
-              <p class="text-xs text-[#667876]">لوحة التحكم الإدارية</p>
+              <h1 class="school-name text-lg font-bold text-[#112221]"></h1>
+              <p class="text-xs text-[#526563]">لوحة التحكم الإدارية</p>
             </div>
           </a>
 
           <div class="surface-card p-6 sm:p-8">
             <div class="mb-6">
               <h2 class="text-2xl font-bold text-[#112221]">تسجيل دخول الإدارة</h2>
-              <p class="mt-1.5 text-sm text-[#667876]">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
+              <p class="mt-1.5 text-sm text-[#526563]">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
             </div>
 
-            <form id="loginForm" class="space-y-4">
-              <label class="block">
+            <form id="loginForm" class="space-y-4" novalidate>
+              <label class="block" for="usernameInput">
                 <span class="mb-2 block text-sm font-semibold text-[#112221]">اسم المستخدم</span>
                 <input
+                  id="usernameInput"
                   name="username"
+                  type="text"
                   autocomplete="username"
-                  class="h-12 w-full rounded-xl border border-[#c4cfcb] bg-white px-4 text-sm text-[#112221] placeholder:text-[#869694] transition"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  class="h-12 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm text-[#112221] placeholder:text-[#667876] transition"
                   placeholder="admin"
                 />
               </label>
-              <label class="block">
+              <label class="block" for="passwordInput">
                 <span class="mb-2 block text-sm font-semibold text-[#112221]">كلمة المرور</span>
-                <input
-                  name="password"
-                  type="password"
-                  autocomplete="current-password"
-                  class="h-12 w-full rounded-xl border border-[#c4cfcb] bg-white px-4 text-sm text-[#112221] placeholder:text-[#869694] transition"
-                  placeholder="••••••••"
-                />
+                <div class="relative">
+                  <input
+                    id="passwordInput"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    class="h-12 w-full rounded-xl border border-[#b9c6c2] bg-white pl-12 pr-4 text-sm text-[#112221] placeholder:text-[#667876] transition"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    id="togglePasswordButton"
+                    class="absolute left-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#526563] transition hover:bg-[#edf1ef] hover:text-[#112221]"
+                    aria-label="إظهار كلمة المرور"
+                    aria-pressed="false"
+                  >
+                    <i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>
+                  </button>
+                </div>
               </label>
               <button
                 id="loginButton"
+                type="submit"
                 class="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <i data-lucide="log-in" class="h-4 w-4"></i>
+                <i data-lucide="log-in" class="h-4 w-4" aria-hidden="true"></i>
                 دخول
               </button>
             </form>
 
-            <div id="loginAlert" class="mt-5"></div>
+            <div id="loginAlert" class="mt-5" aria-live="polite" aria-atomic="true"></div>
           </div>
 
           <div class="mt-5 text-center lg:hidden">
-            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#435755] hover:text-[#0d6b62]">
-              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#3b4f4d] hover:text-[#0d6b62]">
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
               العودة إلى بوابة الطالب
             </a>
           </div>
@@ -117,7 +138,7 @@
       </section>
     </main>
 
-    <script src="js/shared.js?v=20260510"></script>
-    <script src="js/admin-login.js?v=20260510"></script>
+    <script src="js/shared.js?v=20261225"></script>
+    <script src="js/admin-login.js?v=20261225"></script>
   </body>
 </html>

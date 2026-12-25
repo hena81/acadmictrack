@@ -14,6 +14,10 @@ function normalizeDigits(value = "") {
     .replace(/[۰-۹]/g, (digit) => eastern.indexOf(digit));
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
 async function requestJson(url, options = {}) {
   const headers = {
     "Content-Type": "application/json",
@@ -63,13 +67,37 @@ function showAlert(target, type, message, details = []) {
   const palette = {
     success: "border-[#b6dbd6] bg-[#e6f3f1] text-[#09554e]",
     error: "border-[#fecdca] bg-[#fef3f2] text-[#b42318]",
-    info: "border-[#d9e1de] bg-[#f8faf9] text-[#435755]",
-    warning: "border-[#ebd1ab] bg-[#fcf3e6] text-[#965609]"
+    info: "border-[#d5dedb] bg-[#f8faf9] text-[#3b4f4d]",
+    warning: "border-[#ebd1ab] bg-[#fcf3e6] text-[#834b09]"
   };
+  const icons = {
+    success: "check-circle-2",
+    error: "alert-circle",
+    info: "info",
+    warning: "alert-triangle"
+  };
+  const role = type === "error" || type === "warning" ? "alert" : "status";
   const detailList = Array.isArray(details) && details.length
-    ? `<ul class="mt-2 list-disc space-y-1 pr-5 text-sm">${details.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+    ? `<ul class="mt-2 list-disc space-y-1 pr-5 text-xs sm:text-sm">${details.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
     : "";
-  target.innerHTML = `<div class="rounded-xl border px-4 py-3 text-sm font-medium ${palette[type] || palette.info}">${escapeHtml(message)}${detailList}</div>`;
+
+  target.innerHTML = `
+    <div role="${role}" class="alert-enter flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium ${palette[type] || palette.info}">
+      <i data-lucide="${icons[type] || icons.info}" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true"></i>
+      <div class="min-w-0 flex-1 break-words">
+        <p>${escapeHtml(message)}</p>
+        ${detailList}
+      </div>
+      <button type="button" data-dismiss-alert class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-70 transition hover:bg-black/5 hover:opacity-100" aria-label="إغلاق التنبيه">
+        <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+      </button>
+    </div>
+  `;
+  const dismissButton = target.querySelector("[data-dismiss-alert]");
+  if (dismissButton) {
+    dismissButton.addEventListener("click", () => clearAlert(target));
+  }
+  window.lucide?.createIcons();
 }
 
 function clearAlert(target) {
@@ -109,15 +137,22 @@ async function loadSchoolBrand() {
   return data.settings;
 }
 
-function setButtonLoading(button, loading, loadingText = "جارٍ المعالجة...") {
+function setButtonLoading(button, loading, loadingText = "جارٍ المعالجة…") {
   if (!button) return;
   if (loading) {
-    button.dataset.originalText = button.innerHTML;
+    if (!button.dataset.originalText) {
+      button.dataset.originalText = button.innerHTML;
+    }
     button.disabled = true;
-    button.innerHTML = loadingText;
+    button.setAttribute("aria-busy", "true");
+    button.innerHTML = `<span class="ui-spinner" aria-hidden="true"></span><span>${escapeHtml(loadingText)}</span>`;
   } else {
     button.disabled = false;
-    if (button.dataset.originalText) button.innerHTML = button.dataset.originalText;
+    button.removeAttribute("aria-busy");
+    if (button.dataset.originalText) {
+      button.innerHTML = button.dataset.originalText;
+      delete button.dataset.originalText;
+    }
   }
 }
 
