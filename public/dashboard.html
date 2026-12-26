@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f6f5" />
+    <meta name="theme-color" content="#f9f8f4" />
     <title>لوحة التحكم</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
       tailwind = {
         config: {
           theme: {
             extend: {
               fontFamily: {
-                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"]
+                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"],
+                display: ["Amiri", "IBM Plex Sans Arabic", "Georgia", "serif"]
               }
             }
           }
@@ -24,30 +25,30 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261225" />
+    <link rel="stylesheet" href="css/theme.css?v=20261226" />
   </head>
-  <body class="academic-canvas min-h-screen font-sans text-[#112221]">
+  <body class="academic-canvas min-h-screen font-sans text-[#141c24]">
     <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
-    <header class="sticky top-0 z-20 border-b border-[#d5dedb] bg-white/90 backdrop-blur-md">
+    <header class="sticky top-0 z-20 border-b border-[#dfdcd3] bg-[#f9f8f4]/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-xl">
-          <img class="school-logo h-11 w-11 shrink-0 rounded-xl border border-[#d5dedb] bg-white object-contain p-1" width="44" height="44" src="assets/logo.svg" alt="شعار المدرسة" />
+        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-lg">
+          <img class="school-logo h-11 w-11 shrink-0 rounded-lg border border-[#dfdcd3] bg-white object-contain p-1" width="44" height="44" src="assets/logo.svg" alt="شعار المدرسة" />
           <div class="min-w-0">
-            <h1 class="school-name truncate text-base font-bold text-[#112221] sm:text-lg"> </h1>
-            <p class="text-xs text-[#526563]">لوحة التحكم الإدارية</p>
+            <h1 class="school-name truncate text-base font-bold text-[#141c24] sm:text-lg"> </h1>
+            <p class="text-xs text-[#5b6773]">لوحة التحكم الإدارية</p>
           </div>
         </a>
         <div class="flex items-center gap-2">
-          <a href="about.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border border-[#d5dedb] bg-white px-3 text-sm font-medium text-[#3b4f4d] transition hover:border-[#0d6b62] hover:text-[#0d6b62]" aria-label="دليل المشروع">
+          <a href="about.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3 text-sm font-medium text-[#3b4652] transition hover:border-[#0f4c81] hover:text-[#0f4c81]" aria-label="دليل المشروع">
             <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>
             <span class="hidden sm:inline">دليل المشروع</span>
           </a>
-          <a href="index.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border border-[#d5dedb] bg-white px-3 text-sm font-medium text-[#3b4f4d] transition hover:border-[#0d6b62] hover:text-[#0d6b62]" aria-label="صفحة الطالب">
+          <a href="index.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3 text-sm font-medium text-[#3b4652] transition hover:border-[#0f4c81] hover:text-[#0f4c81]" aria-label="صفحة الطالب">
             <i data-lucide="home" class="h-4 w-4" aria-hidden="true"></i>
             <span class="hidden sm:inline">صفحة الطالب</span>
           </a>
-          <button id="logoutButton" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#112221] px-3.5 text-sm font-semibold text-white transition hover:bg-[#b42318]">
+          <button id="logoutButton" type="button" class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#141c24] px-3.5 text-sm font-semibold text-white transition hover:bg-[#b42318]">
             <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
             خروج
           </button>
@@ -57,15 +58,15 @@
 
     <main id="main-content" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <nav class="tab-rail grid gap-1.5 sm:inline-grid sm:grid-cols-3" role="tablist" aria-label="أقسام لوحة التحكم">
-        <button id="tabBtn-settings" type="button" role="tab" aria-selected="true" aria-controls="settingsTab" data-tab="settings" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition">
+        <button id="tabBtn-settings" type="button" role="tab" aria-selected="true" aria-controls="settingsTab" data-tab="settings" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition">
           <i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>
           الإعدادات
         </button>
-        <button id="tabBtn-students" type="button" role="tab" aria-selected="false" aria-controls="studentsTab" data-tab="students" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition">
+        <button id="tabBtn-students" type="button" role="tab" aria-selected="false" aria-controls="studentsTab" data-tab="students" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition">
           <i data-lucide="users" class="h-4 w-4" aria-hidden="true"></i>
           إدارة الطلاب
         </button>
-        <button id="tabBtn-users" type="button" role="tab" aria-selected="false" aria-controls="usersTab" data-tab="users" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition">
+        <button id="tabBtn-users" type="button" role="tab" aria-selected="false" aria-controls="usersTab" data-tab="users" class="tab-button inline-flex h-10 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition">
           <i data-lucide="shield" class="h-4 w-4" aria-hidden="true"></i>
           إدارة المستخدمين
         </button>
@@ -77,24 +78,24 @@
       <section id="settingsTab" role="tabpanel" aria-labelledby="tabBtn-settings" class="tab-panel mt-6">
         <div class="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
           <div class="surface-card p-6">
-            <div class="mb-5">
-              <h2 class="text-xl font-bold text-[#112221]">بيانات المدرسة</h2>
-              <p class="mt-1 text-xs text-[#526563]">تظهر هذه البيانات في بوابة الطالب وصفحة تسجيل الدخول.</p>
+            <div class="mb-5 border-b border-[#eceae2] pb-4">
+              <h2 class="font-display text-xl font-bold text-[#141c24] sm:text-2xl">بيانات المدرسة</h2>
+              <p class="mt-1 text-xs text-[#5b6773]">تظهر هذه البيانات في بوابة الطالب وصفحة تسجيل الدخول.</p>
             </div>
             <form id="settingsForm" class="space-y-4">
               <label class="block" for="schoolNameInput">
-                <span class="mb-2 block text-sm font-semibold text-[#112221]">اسم المدرسة</span>
-                <input name="schoolName" id="schoolNameInput" type="text" autocomplete="organization" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                <span class="mb-2 block text-sm font-semibold text-[#141c24]">اسم المدرسة</span>
+                <input name="schoolName" id="schoolNameInput" type="text" autocomplete="organization" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
               </label>
               <label class="block" for="logoInput">
-                <span class="mb-2 block text-sm font-semibold text-[#112221]">رابط الشعار أو مساره</span>
-                <input name="logo" id="logoInput" type="text" autocomplete="off" spellcheck="false" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-left text-sm transition" dir="ltr" />
+                <span class="mb-2 block text-sm font-semibold text-[#141c24]">رابط الشعار أو مساره</span>
+                <input name="logo" id="logoInput" type="text" autocomplete="off" spellcheck="false" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-left text-sm transition" dir="ltr" />
               </label>
               <label class="block" for="logoFileInput">
-                <span class="mb-2 block text-sm font-semibold text-[#112221]">رفع شعار من الجهاز</span>
-                <input id="logoFileInput" type="file" accept="image/*" class="block w-full rounded-xl border border-[#b9c6c2] bg-white px-3 py-2.5 text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-[#0d6b62] file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white file:cursor-pointer" />
+                <span class="mb-2 block text-sm font-semibold text-[#141c24]">رفع شعار من الجهاز</span>
+                <input id="logoFileInput" type="file" accept="image/*" class="block w-full rounded-lg border border-[#c5c0b4] bg-white px-3 py-2.5 text-sm file:ml-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#141c24] file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
               </label>
-              <button id="settingsButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-6 text-sm font-semibold text-white transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+              <button id="settingsButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0f4c81] px-6 text-sm font-semibold text-white transition hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
                 <i data-lucide="save" class="h-4 w-4" aria-hidden="true"></i>
                 حفظ الإعدادات
               </button>
@@ -103,16 +104,16 @@
 
           <div class="surface-card flex flex-col justify-between p-6">
             <div>
-              <h3 class="text-sm font-semibold text-[#526563]">معاينة الترويسة</h3>
-              <div class="mt-4 flex items-center gap-4 rounded-2xl border border-[#e3eae7] bg-[#f8faf9] p-6">
-                <img id="logoPreview" class="h-20 w-20 shrink-0 rounded-2xl border border-[#d5dedb] bg-white object-contain p-2" width="80" height="80" src="assets/logo.svg" alt="معاينة الشعار" />
+              <h3 class="text-sm font-semibold text-[#5b6773]">معاينة الترويسة</h3>
+              <div class="mt-4 flex items-center gap-4 rounded-lg border border-[#dfdcd3] bg-[#f9f8f4] p-6">
+                <img id="logoPreview" class="h-20 w-20 shrink-0 rounded-lg border border-[#dfdcd3] bg-white object-contain p-2" width="80" height="80" src="assets/logo.svg" alt="معاينة الشعار" />
                 <div class="min-w-0">
-                  <p id="schoolPreview" class="break-words text-xl font-bold text-[#112221] sm:text-2xl"> </p>
-                  <p class="mt-1 text-xs text-[#526563]">بوابة اختيار الشعبة الدراسية</p>
+                  <p id="schoolPreview" class="break-words text-xl font-bold text-[#141c24] sm:text-2xl"> </p>
+                  <p class="mt-1 text-xs text-[#5b6773]">بوابة اختيار الشعبة الدراسية</p>
                 </div>
               </div>
             </div>
-            <p class="mt-6 text-xs leading-6 text-[#526563]">
+            <p class="mt-6 text-xs leading-6 text-[#5b6773]">
               يُفضّل استخدام شعار بصيغة SVG أو PNG بخلفية شفافة وأبعاد مربعة للحصول على أفضل وضوح.
             </p>
           </div>
@@ -121,36 +122,36 @@
 
       <!-- Students Tab -->
       <section id="studentsTab" role="tabpanel" aria-labelledby="tabBtn-students" class="tab-panel mt-6 hidden">
-        <div class="grid gap-6 xl:grid-cols-[360px_1fr]">
+        <div class="grid gap-6 xl:grid-cols-[350px_1fr]">
           <div class="surface-card h-fit p-6">
-            <div class="mb-5 flex items-start justify-between gap-3">
+            <div class="mb-5 flex items-start justify-between gap-3 border-b border-[#eceae2] pb-4">
               <div>
-                <h2 id="studentFormTitle" class="text-xl font-bold text-[#112221]">إضافة طالب</h2>
-                <p class="mt-1 text-xs text-[#526563]">أدخل بيانات الطالب كما هي في السجل المدرسي.</p>
+                <h2 id="studentFormTitle" class="font-display text-xl font-bold text-[#141c24] sm:text-2xl">إضافة طالب</h2>
+                <p class="mt-1 text-xs text-[#5b6773]">أدخل بيانات الطالب كما هي في السجل المدرسي.</p>
               </div>
-              <button id="cancelStudentEdit" type="button" class="hidden h-9 rounded-lg border border-[#d5dedb] px-3 text-xs font-semibold text-[#3b4f4d] transition hover:border-[#fecdca] hover:text-[#b42318]">إلغاء</button>
+              <button id="cancelStudentEdit" type="button" class="hidden h-8 rounded-md border border-[#dfdcd3] px-3 text-xs font-semibold text-[#3b4652] transition hover:border-[#fecdca] hover:text-[#b42318]">إلغاء</button>
             </div>
             <form id="studentForm" class="space-y-4">
               <input type="hidden" name="id" />
               <label class="block">
-                <span class="mb-1.5 block text-sm font-semibold text-[#112221]">الرقم المدني</span>
-                <input name="civilId" type="text" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false" class="tabular-nums h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" placeholder="6 إلى 12 رقمًا…" />
+                <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">الرقم المدني</span>
+                <input name="civilId" type="text" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false" class="tabular-nums h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" placeholder="6 إلى 12 رقمًا" />
               </label>
               <label class="block">
-                <span class="mb-1.5 block text-sm font-semibold text-[#112221]">الاسم</span>
-                <input name="name" type="text" autocomplete="off" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">الاسم</span>
+                <input name="name" type="text" autocomplete="off" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
               </label>
               <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
                 <label class="block">
-                  <span class="mb-1.5 block text-sm font-semibold text-[#112221]">الصف</span>
-                  <input name="grade" type="text" autocomplete="off" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                  <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">الصف</span>
+                  <input name="grade" type="text" autocomplete="off" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
                 </label>
                 <label class="block">
-                  <span class="mb-1.5 block text-sm font-semibold text-[#112221]">الشعبة</span>
-                  <input name="section" type="text" autocomplete="off" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                  <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">الشعبة</span>
+                  <input name="section" type="text" autocomplete="off" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
                 </label>
               </div>
-              <button id="studentButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-5 text-sm font-semibold text-white transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60">
+              <button id="studentButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0f4c81] px-5 text-sm font-semibold text-white transition hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60">
                 <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
                 حفظ الطالب
               </button>
@@ -158,53 +159,53 @@
           </div>
 
           <div class="min-w-0 space-y-5">
-            <!-- Stats row -->
-            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-              <div class="surface-card border-t-[3px] border-t-[#112221] p-4">
-                <p class="text-xs font-medium text-[#526563]">إجمالي الطلاب</p>
-                <p id="statTotalStudents" class="tabular-nums mt-2 text-3xl font-bold text-[#112221]">0</p>
+            <!-- Unified Ledger Stats Strip -->
+            <div class="surface-card grid divide-y divide-[#dfdcd3] sm:grid-cols-2 sm:divide-x sm:divide-x-reverse sm:divide-y-0 xl:grid-cols-5">
+              <div class="p-4">
+                <p class="text-xs font-medium text-[#5b6773]">إجمالي الطلاب</p>
+                <p id="statTotalStudents" class="tabular-nums mt-2 text-2xl font-bold text-[#141c24] sm:text-3xl">0</p>
               </div>
-              <div class="surface-card border-t-[3px] border-t-[#0d6b62] p-4">
-                <p class="text-xs font-medium text-[#0d6b62]">اختاروا علمي</p>
-                <p id="statScientificStudents" class="tabular-nums mt-2 text-3xl font-bold text-[#0d6b62]">0</p>
+              <div class="border-r-2 border-r-[#0f4c81] p-4 sm:border-r-0">
+                <p class="text-xs font-semibold text-[#0f4c81]">اختاروا علمي</p>
+                <p id="statScientificStudents" class="tabular-nums mt-2 text-2xl font-bold text-[#0f4c81] sm:text-3xl">0</p>
               </div>
-              <div class="surface-card border-t-[3px] border-t-[#a15c0b] p-4">
-                <p class="text-xs font-medium text-[#a15c0b]">اختاروا أدبي</p>
-                <p id="statLiteraryStudents" class="tabular-nums mt-2 text-3xl font-bold text-[#a15c0b]">0</p>
+              <div class="border-r-2 border-r-[#8b2635] p-4 sm:border-r-0">
+                <p class="text-xs font-semibold text-[#8b2635]">اختاروا أدبي</p>
+                <p id="statLiteraryStudents" class="tabular-nums mt-2 text-2xl font-bold text-[#8b2635] sm:text-3xl">0</p>
               </div>
-              <div class="surface-card border-t-[3px] border-t-[#b42318] p-4">
-                <p class="text-xs font-medium text-[#b42318]">لم يختاروا</p>
-                <p id="statUnselectedStudents" class="tabular-nums mt-2 text-3xl font-bold text-[#b42318]">0</p>
+              <div class="p-4">
+                <p class="text-xs font-semibold text-[#b42318]">لم يختاروا</p>
+                <p id="statUnselectedStudents" class="tabular-nums mt-2 text-2xl font-bold text-[#b42318] sm:text-3xl">0</p>
               </div>
-              <div class="surface-card border-t-[3px] border-t-[#526563] p-4">
-                <p class="text-xs font-medium text-[#526563]">نسبة أدبي إلى علمي</p>
-                <p id="statLiteraryToScientific" class="tabular-nums mt-2 text-3xl font-bold text-[#112221]">0%</p>
+              <div class="p-4 sm:col-span-2 xl:col-span-1">
+                <p class="text-xs font-medium text-[#5b6773]">نسبة أدبي إلى علمي</p>
+                <p id="statLiteraryToScientific" class="tabular-nums mt-2 text-2xl font-bold text-[#141c24] sm:text-3xl">0%</p>
               </div>
             </div>
 
             <!-- Live Track Distribution Bar -->
             <div class="surface-card px-5 py-4">
               <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-semibold text-[#112221]">توزيع اختيارات المسارات</span>
-                <div class="flex flex-wrap items-center gap-4 text-[#3b4f4d]">
+                <span class="font-semibold text-[#141c24]">توزيع اختيارات المسارات</span>
+                <div class="flex flex-wrap items-center gap-4 text-[#3b4652]">
                   <span class="inline-flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-[#0d6b62]" aria-hidden="true"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#0f4c81]" aria-hidden="true"></span>
                     علمي <strong id="distScientificPct" class="tabular-nums">0%</strong>
                   </span>
                   <span class="inline-flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-[#a15c0b]" aria-hidden="true"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#8b2635]" aria-hidden="true"></span>
                     أدبي <strong id="distLiteraryPct" class="tabular-nums">0%</strong>
                   </span>
                   <span class="inline-flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-[#cbd5d2]" aria-hidden="true"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#d6d3c9]" aria-hidden="true"></span>
                     غير محدد <strong id="distUnselectedPct" class="tabular-nums">0%</strong>
                   </span>
                 </div>
               </div>
-              <div class="flex h-3 w-full overflow-hidden rounded-full bg-[#edf1ef]" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="توزيع اختيارات الطلاب بين العلمي والأدبي وغير المحدد">
-                <div id="barScientific" class="h-full bg-[#0d6b62] transition-all duration-300" style="width: 0%"></div>
-                <div id="barLiterary" class="h-full bg-[#a15c0b] transition-all duration-300" style="width: 0%"></div>
-                <div id="barUnselected" class="h-full bg-[#cbd5d2] transition-all duration-300" style="width: 0%"></div>
+              <div class="flex h-3 w-full overflow-hidden rounded-md bg-[#f1efe9]" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="توزيع اختيارات الطلاب بين العلمي والأدبي وغير المحدد">
+                <div id="barScientific" class="h-full bg-[#0f4c81] transition-all duration-300" style="width: 0%"></div>
+                <div id="barLiterary" class="h-full bg-[#8b2635] transition-all duration-300" style="width: 0%"></div>
+                <div id="barUnselected" class="h-full bg-[#d6d3c9] transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
@@ -212,26 +213,26 @@
             <div class="surface-card space-y-4 p-4">
               <div class="grid gap-3 lg:grid-cols-[1fr_auto_auto_auto] lg:items-end">
                 <label class="block" for="studentSearch">
-                  <span class="mb-1.5 block text-xs font-semibold text-[#3b4f4d]">بحث في الجدول</span>
-                  <input id="studentSearch" type="search" autocomplete="off" spellcheck="false" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" placeholder="الرقم المدني أو الاسم أو الصف…" />
+                  <span class="mb-1.5 block text-xs font-semibold text-[#3b4652]">بحث في الجدول</span>
+                  <input id="studentSearch" type="search" autocomplete="off" spellcheck="false" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" placeholder="الرقم المدني أو الاسم أو الصف" />
                 </label>
                 <label class="block" for="excelInput">
-                  <span class="mb-1.5 block text-xs font-semibold text-[#3b4f4d]">استيراد Excel</span>
-                  <input id="excelInput" type="file" accept=".xlsx,.xls" class="block h-11 w-full max-w-xs rounded-xl border border-[#b9c6c2] bg-white px-3 py-2 text-xs file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#112221] file:px-3 file:py-1.5 file:font-semibold file:text-white" />
+                  <span class="mb-1.5 block text-xs font-semibold text-[#3b4652]">استيراد Excel</span>
+                  <input id="excelInput" type="file" accept=".xlsx,.xls" class="block h-11 w-full max-w-xs rounded-lg border border-[#c5c0b4] bg-white px-3 py-2 text-xs file:ml-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#141c24] file:px-3 file:py-1.5 file:font-semibold file:text-white" />
                 </label>
-                <button id="exportStudents" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#b6dbd6] bg-[#e6f3f1] px-4 text-sm font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+                <button id="exportStudents" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#b8cfe4] bg-[#eef4fa] px-4 text-sm font-semibold text-[#0f4c81] transition hover:bg-[#dce9f5]">
                   <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>
                   تصدير Excel
                 </button>
-                <button id="deleteAllStudents" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#fecdca] bg-[#fef3f2] px-4 text-sm font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+                <button id="deleteAllStudents" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-4 text-sm font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
                   <i data-lucide="trash-2" class="h-4 w-4" aria-hidden="true"></i>
                   حذف الكل
                 </button>
               </div>
 
               <!-- Quick track filter chips -->
-              <div class="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[#eef2f0] pt-3" role="group" aria-label="تصفية حسب اختيار الطالب">
-                <span class="shrink-0 text-xs font-medium text-[#526563]">تصفية:</span>
+              <div class="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[#eceae2] pt-3" role="group" aria-label="تصفية حسب اختيار الطالب">
+                <span class="shrink-0 text-xs font-medium text-[#5b6773]">تصفية:</span>
                 <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
                   الكل
                   <span id="filterCountAll" class="chip-count">0</span>
@@ -253,13 +254,13 @@
 
             <!-- Students Table -->
             <div class="surface-card overflow-hidden">
-              <div class="flex items-center justify-between gap-3 border-b border-[#e3eae7] px-5 py-3.5">
-                <h3 class="text-sm font-bold text-[#112221]">قائمة الطلاب</h3>
-                <span id="studentsCount" class="tabular-nums rounded-full bg-[#edf1ef] px-3 py-1 text-xs font-semibold text-[#3b4f4d]">0</span>
+              <div class="flex items-center justify-between gap-3 border-b border-[#dfdcd3] bg-[#f1efe9]/50 px-5 py-3.5">
+                <h3 class="text-sm font-bold text-[#141c24]">قائمة الطلاب</h3>
+                <span id="studentsCount" class="tabular-nums rounded-md border border-[#dfdcd3] bg-white px-3 py-1 text-xs font-semibold text-[#3b4652]">0</span>
               </div>
               <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-[#e3eae7] text-sm">
-                  <thead class="bg-[#f8faf9] text-xs text-[#526563]">
+                <table class="min-w-full divide-y divide-[#dfdcd3] text-sm">
+                  <thead class="bg-[#f9f8f4] text-xs text-[#5b6773]">
                     <tr>
                       <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">الرقم المدني</th>
                       <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">الاسم</th>
@@ -269,7 +270,7 @@
                       <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">إجراءات</th>
                     </tr>
                   </thead>
-                  <tbody id="studentsTable" class="divide-y divide-[#eef2f0]"></tbody>
+                  <tbody id="studentsTable" class="divide-y divide-[#eceae2]"></tbody>
                 </table>
               </div>
             </div>
@@ -279,31 +280,31 @@
 
       <!-- Users Tab -->
       <section id="usersTab" role="tabpanel" aria-labelledby="tabBtn-users" class="tab-panel mt-6 hidden">
-        <div class="grid gap-6 lg:grid-cols-[360px_1fr]">
+        <div class="grid gap-6 lg:grid-cols-[350px_1fr]">
           <div class="surface-card h-fit p-6">
-            <div class="mb-5 flex items-start justify-between gap-3">
+            <div class="mb-5 flex items-start justify-between gap-3 border-b border-[#eceae2] pb-4">
               <div>
-                <h2 id="userFormTitle" class="text-xl font-bold text-[#112221]">إضافة مستخدم</h2>
-                <p class="mt-1 text-xs text-[#526563]">أضف حسابات إدارية لإدارة الطلاب والإعدادات.</p>
+                <h2 id="userFormTitle" class="font-display text-xl font-bold text-[#141c24] sm:text-2xl">إضافة مستخدم</h2>
+                <p class="mt-1 text-xs text-[#5b6773]">أضف حسابات إدارية لإدارة الطلاب والإعدادات.</p>
               </div>
-              <button id="cancelUserEdit" type="button" class="hidden h-9 rounded-lg border border-[#d5dedb] px-3 text-xs font-semibold text-[#3b4f4d] transition hover:border-[#fecdca] hover:text-[#b42318]">إلغاء</button>
+              <button id="cancelUserEdit" type="button" class="hidden h-8 rounded-md border border-[#dfdcd3] px-3 text-xs font-semibold text-[#3b4652] transition hover:border-[#fecdca] hover:text-[#b42318]">إلغاء</button>
             </div>
             <form id="userForm" class="space-y-4">
               <input type="hidden" name="id" />
               <label class="block">
-                <span class="mb-1.5 block text-sm font-semibold text-[#112221]">الاسم الكامل</span>
-                <input name="fullName" type="text" autocomplete="name" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">الاسم الكامل</span>
+                <input name="fullName" type="text" autocomplete="name" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
               </label>
               <label class="block">
-                <span class="mb-1.5 block text-sm font-semibold text-[#112221]">اسم المستخدم</span>
-                <input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
+                <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">اسم المستخدم</span>
+                <input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
               </label>
               <label class="block">
-                <span class="mb-1.5 block text-sm font-semibold text-[#112221]">كلمة المرور</span>
-                <input name="password" type="password" autocomplete="new-password" class="h-11 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm transition" />
-                <span id="passwordHint" class="mt-1.5 hidden text-xs text-[#526563]">اتركها فارغة عند عدم تغيير كلمة المرور.</span>
+                <span class="mb-1.5 block text-sm font-semibold text-[#141c24]">كلمة المرور</span>
+                <input name="password" type="password" autocomplete="new-password" class="h-11 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm transition" />
+                <span id="passwordHint" class="mt-1.5 hidden text-xs text-[#5b6773]">اتركها فارغة عند عدم تغيير كلمة المرور.</span>
               </label>
-              <button id="userButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-5 text-sm font-semibold text-white transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60">
+              <button id="userButton" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0f4c81] px-5 text-sm font-semibold text-white transition hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60">
                 <i data-lucide="user-cog" class="h-4 w-4" aria-hidden="true"></i>
                 حفظ المستخدم
               </button>
@@ -311,13 +312,13 @@
           </div>
 
           <div class="surface-card overflow-hidden">
-            <div class="flex items-center justify-between gap-3 border-b border-[#e3eae7] px-5 py-3.5">
-              <h3 class="text-sm font-bold text-[#112221]">قائمة المستخدمين</h3>
-              <span id="usersCount" class="tabular-nums rounded-full bg-[#edf1ef] px-3 py-1 text-xs font-semibold text-[#3b4f4d]">0</span>
+            <div class="flex items-center justify-between gap-3 border-b border-[#dfdcd3] bg-[#f1efe9]/50 px-5 py-3.5">
+              <h3 class="text-sm font-bold text-[#141c24]">قائمة المستخدمين</h3>
+              <span id="usersCount" class="tabular-nums rounded-md border border-[#dfdcd3] bg-white px-3 py-1 text-xs font-semibold text-[#3b4652]">0</span>
             </div>
             <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-[#e3eae7] text-sm">
-                <thead class="bg-[#f8faf9] text-xs text-[#526563]">
+              <table class="min-w-full divide-y divide-[#dfdcd3] text-sm">
+                <thead class="bg-[#f9f8f4] text-xs text-[#5b6773]">
                   <tr>
                     <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">الاسم الكامل</th>
                     <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">اسم المستخدم</th>
@@ -325,7 +326,7 @@
                     <th scope="col" class="whitespace-nowrap px-4 py-3 text-right font-semibold">إجراءات</th>
                   </tr>
                 </thead>
-                <tbody id="usersTable" class="divide-y divide-[#eef2f0]"></tbody>
+                <tbody id="usersTable" class="divide-y divide-[#eceae2]"></tbody>
               </table>
             </div>
           </div>
@@ -333,7 +334,7 @@
       </section>
     </main>
 
-    <script src="js/shared.js?v=20261225"></script>
-    <script src="js/dashboard.js?v=20261225"></script>
+    <script src="js/shared.js?v=20261226"></script>
+    <script src="js/dashboard.js?v=20261226"></script>
   </body>
 </html>

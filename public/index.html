@@ -3,32 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f6f5" />
+    <meta name="theme-color" content="#f9f8f4" />
     <meta name="description" content="بوابة اختيار الشعبة الدراسية العلمية أو الأدبية لطلاب المدرسة باستخدام الرقم المدني." />
     <title>اختيار الشعبة الدراسية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
       tailwind = {
         config: {
           theme: {
             extend: {
               fontFamily: {
-                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"]
+                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"],
+                display: ["Amiri", "IBM Plex Sans Arabic", "Georgia", "serif"]
               },
               colors: {
                 science: {
-                  DEFAULT: "#0d6b62",
-                  hover: "#09554e",
-                  soft: "#e6f3f1",
-                  border: "#b6dbd6"
+                  DEFAULT: "#0f4c81",
+                  hover: "#0b3a63",
+                  soft: "#eef4fa",
+                  border: "#b8cfe4"
                 },
                 arts: {
-                  DEFAULT: "#a15c0b",
-                  hover: "#834b09",
-                  soft: "#fcf3e6",
-                  border: "#ebd1ab"
+                  DEFAULT: "#8b2635",
+                  hover: "#6d1d29",
+                  soft: "#faeff1",
+                  border: "#e3bcc2"
                 }
               }
             }
@@ -38,177 +39,217 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261225" />
+    <link rel="stylesheet" href="css/theme.css?v=20261226" />
   </head>
-  <body class="academic-canvas flex min-h-screen flex-col font-sans text-[#112221]">
+  <body class="academic-canvas flex min-h-screen flex-col font-sans text-[#141c24]">
     <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
-    <header class="sticky top-0 z-20 border-b border-[#d5dedb] bg-white/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-xl">
-          <img class="school-logo h-11 w-11 shrink-0 rounded-xl border border-[#d5dedb] bg-white object-contain p-1 sm:h-12 sm:w-12" width="48" height="48" src="assets/logo.svg" alt="شعار المدرسة" />
+    <header class="sticky top-0 z-20 border-b border-[#dfdcd3] bg-[#f9f8f4]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-lg">
+          <img class="school-logo h-11 w-11 shrink-0 rounded-lg border border-[#dfdcd3] bg-white object-contain p-1 sm:h-12 sm:w-12" width="48" height="48" src="assets/logo.svg" alt="شعار المدرسة" />
           <div class="min-w-0">
-            <h1 class="school-name truncate text-base font-bold text-[#112221] sm:text-lg"></h1>
-            <p class="truncate text-xs text-[#526563]">بوابة اختيار الشعبة الدراسية</p>
+            <h1 class="school-name truncate text-base font-bold text-[#141c24] sm:text-lg"></h1>
+            <p class="truncate text-xs text-[#5b6773]">بوابة اختيار الشعبة الدراسية</p>
           </div>
         </a>
         <nav class="flex items-center gap-2" aria-label="التنقل الرئيسي">
-          <a href="about.html" class="hidden h-10 items-center gap-1.5 rounded-xl border border-[#d5dedb] bg-white px-3 text-sm font-medium text-[#3b4f4d] transition hover:border-[#0d6b62] hover:text-[#0d6b62]">
+          <a href="about.html" class="hidden h-10 items-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3 text-sm font-medium text-[#3b4652] transition hover:border-[#0f4c81] hover:text-[#0f4c81]">
             <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>
             <span class="hidden sm:inline">دليل الاستخدام</span>
           </a>
-          <a href="admin-login.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border border-[#d5dedb] bg-[#f4f6f5] px-3 text-sm font-medium text-[#112221] transition hover:border-[#0d6b62] hover:bg-white hover:text-[#0d6b62]" aria-label="تسجيل دخول الإدارة">
-            <i data-lucide="shield" class="h-4 w-4" aria-hidden="true"></i>
+          <a href="admin-login.html" class="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3.5 text-sm font-medium text-[#141c24] transition hover:border-[#141c24] hover:bg-[#f1efe9]" aria-label="تسجيل دخول الإدارة">
+            <i data-lucide="shield" class="h-4 w-4 text-[#5b6773]" aria-hidden="true"></i>
             <span class="hidden sm:inline">الإدارة</span>
           </a>
         </nav>
       </div>
     </header>
 
-    <main id="main-content" class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
-      <div class="animate-enter">
-        <div class="mb-7 text-center sm:text-right">
-          <h2 class="text-2xl font-bold leading-snug tracking-tight text-[#112221] sm:text-4xl">
-            اختر مسارك الدراسي
-          </h2>
-          <p class="mt-2.5 max-w-xl text-sm leading-7 text-[#3b4f4d] sm:text-base">
-            أدخل رقمك المدني للتحقق من بياناتك، ثم اختر الشعبة العلمية أو الأدبية واحفظ طلبك.
-          </p>
-        </div>
-
-        <div class="surface-card p-5 sm:p-8">
-          <form id="searchForm" class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end" novalidate>
-            <label class="block" for="civilIdInput">
-              <span class="mb-2 flex items-center justify-between gap-2 text-sm font-semibold text-[#112221]">
-                <span>الرقم المدني</span>
-                <span id="civilIdHint" class="text-xs font-normal text-[#526563]">أرقام عربية أو إنجليزية</span>
-              </span>
-              <div class="relative">
-                <i data-lucide="id-card" class="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#526563]" aria-hidden="true"></i>
-                <input
-                  id="civilIdInput"
-                  name="civilId"
-                  type="text"
-                  inputmode="numeric"
-                  maxlength="12"
-                  autocomplete="off"
-                  spellcheck="false"
-                  aria-describedby="civilIdHint"
-                  class="tabular-nums h-12 w-full rounded-xl border border-[#b9c6c2] bg-white pl-10 pr-11 text-base text-[#112221] placeholder:text-[#667876] transition"
-                  placeholder="مثال: 123456789012…"
-                />
-                <button
-                  type="button"
-                  id="clearCivilIdButton"
-                  class="absolute left-2 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#526563] transition hover:bg-[#edf1ef] hover:text-[#112221]"
-                  aria-label="مسح الرقم المدني"
-                >
-                  <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
-                </button>
-              </div>
-            </label>
-            <button
-              id="searchButton"
-              type="submit"
-              class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i>
-              بحث
-            </button>
-          </form>
-
-          <div id="studentAlert" class="mt-5" aria-live="polite" aria-atomic="true"></div>
-
-          <div id="studentPanel" class="mt-6 hidden border-t border-[#e8eeec] pt-6">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[#3b4f4d]">بيانات الطالب</h3>
-              <span id="currentTrackPill" class="hidden rounded-full border px-3 py-0.5 text-xs font-semibold"></span>
-            </div>
-
-            <div class="grid gap-3 sm:grid-cols-3">
-              <div class="rounded-xl border border-[#e3eae7] bg-[#f8faf9] px-4 py-3.5">
-                <p class="text-xs font-medium text-[#526563]">الاسم</p>
-                <p id="studentName" class="mt-1 break-words text-sm font-bold text-[#112221] sm:text-base"></p>
-              </div>
-              <div class="rounded-xl border border-[#e3eae7] bg-[#f8faf9] px-4 py-3.5">
-                <p class="text-xs font-medium text-[#526563]">الصف</p>
-                <p id="studentGrade" class="tabular-nums mt-1 text-sm font-bold text-[#112221] sm:text-base"></p>
-              </div>
-              <div class="rounded-xl border border-[#e3eae7] bg-[#f8faf9] px-4 py-3.5">
-                <p class="text-xs font-medium text-[#526563]">الشعبة الحالية</p>
-                <p id="studentSection" class="tabular-nums mt-1 text-sm font-bold text-[#112221] sm:text-base"></p>
-              </div>
-            </div>
-
-            <form id="selectionForm" class="mt-6 space-y-5">
-              <div>
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-[#112221]">حدد المسار المطلوب</span>
-                  <span id="unsavedTrackHint" class="hidden rounded-full bg-[#fcf3e6] px-2.5 py-0.5 text-xs font-semibold text-[#834b09]">
-                    تغيير غير محفوظ — اضغط «حفظ الاختيار»
-                  </span>
-                </div>
-                <div class="grid gap-3 sm:grid-cols-2" role="group" aria-label="اختيار الشعبة">
-                  <button type="button" class="track-card" data-track="علمي" aria-pressed="false">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f3f1] text-[#0d6b62]">
-                      <i data-lucide="atom" class="h-5 w-5" aria-hidden="true"></i>
-                    </span>
-                    <span class="min-w-0">
-                      <span class="block text-base font-bold text-[#112221]">الشعبة العلمية</span>
-                      <span class="mt-0.5 block text-xs leading-5 text-[#526563]">الرياضيات، الفيزياء، الكيمياء، والأحياء</span>
-                    </span>
-                    <span class="track-check" aria-hidden="true">
-                      <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                    </span>
-                  </button>
-
-                  <button type="button" class="track-card" data-track="أدبي" aria-pressed="false">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fcf3e6] text-[#a15c0b]">
-                      <i data-lucide="book-open" class="h-5 w-5" aria-hidden="true"></i>
-                    </span>
-                    <span class="min-w-0">
-                      <span class="block text-base font-bold text-[#112221]">الشعبة الأدبية</span>
-                      <span class="mt-0.5 block text-xs leading-5 text-[#526563]">التاريخ، الجغرافيا، الفلسفة، والعلوم الاجتماعية</span>
-                    </span>
-                    <span class="track-check" aria-hidden="true">
-                      <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                    </span>
-                  </button>
-                </div>
-
-                <!-- Keep native select synchronized for accessibility & form compatibility -->
-                <select id="selectedTrack" name="selectedTrack" class="sr-only" aria-label="الشعبة الجديدة" tabindex="-1">
-                  <option value="">اختر الشعبة</option>
-                  <option value="علمي">علمي</option>
-                  <option value="أدبي">أدبي</option>
-                </select>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <p class="text-xs text-[#526563]">يمكنك تحديث اختيارك لاحقًا قبل إغلاق فترة التسجيل.</p>
-                <button
-                  id="saveButton"
-                  type="submit"
-                  class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#112221] px-7 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d6b62] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-                >
-                  <i data-lucide="check-circle-2" class="h-4 w-4" aria-hidden="true"></i>
-                  حفظ الاختيار
-                </button>
-              </div>
-            </form>
+    <main id="main-content" class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <div class="animate-enter grid items-start gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+        <!-- Editorial Intro Column -->
+        <div class="lg:sticky lg:top-28">
+          <div class="border-r-2 border-[#141c24] pr-4 sm:pr-5">
+            <p class="text-xs font-semibold text-[#5b6773]">التشعيب الأكاديمي</p>
+            <h2 class="font-display mt-2 text-3xl font-bold leading-tight text-[#141c24] sm:text-4xl lg:text-[2.65rem]">
+              اختر مسارك الدراسي
+            </h2>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#eef2f0] pt-4 text-xs text-[#526563]">
-            <span>الاستخدام متاح لطلاب المدرسة المسجلين بالرقم المدني.</span>
-            <a href="about.html" class="hidden font-semibold text-[#0d6b62] underline-offset-4 hover:underline">
-              اطلع على خطوات التشعيب
-            </a>
+          <p class="mt-4 max-w-md text-sm leading-7 text-[#3b4652] sm:text-base">
+            أدخل رقمك المدني للتحقق من سجلّك المدرسي، ثم حدّد رغبتك بين الشعبة العلمية أو الأدبية واحفظ الطلب.
+          </p>
+
+          <!-- Academic Track Duality Overview -->
+          <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <div class="flex items-start gap-3 rounded-lg border border-[#dfdcd3] bg-white/80 p-3.5">
+              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eef4fa] text-[#0f4c81]">
+                <i data-lucide="atom" class="h-4 w-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-[#0f4c81]">الشعبة العلمية</p>
+                <p class="mt-0.5 text-xs leading-5 text-[#5b6773]">تؤهل لمسارات الهندسة والطب والعلوم الطبيعية والتقنية.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 rounded-lg border border-[#dfdcd3] bg-white/80 p-3.5">
+              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#faeff1] text-[#8b2635]">
+                <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-[#8b2635]">الشعبة الأدبية</p>
+                <p class="mt-0.5 text-xs leading-5 text-[#5b6773]">تؤهل لمسارات القانون والإدارة واللغات والعلوم الإنسانية.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Verification & Selection Sheet -->
+        <div class="surface-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#dfdcd3] bg-[#f1efe9]/65 px-5 py-3.5 sm:px-7">
+            <span class="text-xs font-semibold text-[#3b4652]">استمارة تسجيل الرغبة</span>
+            <span class="inline-flex items-center gap-1.5 text-xs text-[#5b6773]">
+              <span class="h-2 w-2 rounded-full bg-[#0f4c81]" aria-hidden="true"></span>
+              <span class="h-2 w-2 rounded-full bg-[#8b2635]" aria-hidden="true"></span>
+              <span>متاح عبر الرقم المدني</span>
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-7">
+            <form id="searchForm" class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end" novalidate>
+              <label class="block" for="civilIdInput">
+                <span class="mb-2 flex items-center justify-between gap-2 text-sm font-semibold text-[#141c24]">
+                  <span>الرقم المدني</span>
+                  <span id="civilIdHint" class="text-xs font-normal text-[#5b6773]">أرقام عربية أو إنجليزية</span>
+                </span>
+                <div class="relative">
+                  <i data-lucide="id-card" class="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5b6773]" aria-hidden="true"></i>
+                  <input
+                    id="civilIdInput"
+                    name="civilId"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="12"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="civilIdHint"
+                    class="tabular-nums h-12 w-full rounded-lg border border-[#c5c0b4] bg-white pl-10 pr-11 text-base text-[#141c24] placeholder:text-[#74808c] transition"
+                    placeholder="مثال: 123456789012"
+                  />
+                  <button
+                    type="button"
+                    id="clearCivilIdButton"
+                    class="absolute left-2 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#5b6773] transition hover:bg-[#f1efe9] hover:text-[#141c24]"
+                    aria-label="مسح الرقم المدني"
+                  >
+                    <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </label>
+              <button
+                id="searchButton"
+                type="submit"
+                class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#141c24] px-6 text-sm font-semibold text-white transition hover:bg-[#0f4c81] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i>
+                بحث
+              </button>
+            </form>
+
+            <div id="studentAlert" class="mt-5" aria-live="polite" aria-atomic="true"></div>
+
+            <div id="studentPanel" class="mt-6 hidden border-t border-[#dfdcd3] pt-6">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-[#141c24]">بيانات الطالب</h3>
+                <span id="currentTrackPill" class="hidden rounded-md border px-3 py-1 text-xs font-semibold"></span>
+              </div>
+
+              <div class="grid divide-y divide-[#dfdcd3] rounded-lg border border-[#dfdcd3] bg-[#f9f8f4] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+                <div class="px-4 py-3">
+                  <p class="text-xs font-medium text-[#5b6773]">الاسم</p>
+                  <p id="studentName" class="mt-1 break-words text-sm font-bold text-[#141c24] sm:text-base"></p>
+                </div>
+                <div class="px-4 py-3">
+                  <p class="text-xs font-medium text-[#5b6773]">الصف</p>
+                  <p id="studentGrade" class="tabular-nums mt-1 text-sm font-bold text-[#141c24] sm:text-base"></p>
+                </div>
+                <div class="px-4 py-3">
+                  <p class="text-xs font-medium text-[#5b6773]">الشعبة الحالية</p>
+                  <p id="studentSection" class="tabular-nums mt-1 text-sm font-bold text-[#141c24] sm:text-base"></p>
+                </div>
+              </div>
+
+              <form id="selectionForm" class="mt-6 space-y-5">
+                <div>
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#141c24]">حدد المسار المطلوب</span>
+                    <span id="unsavedTrackHint" class="hidden rounded-md border border-[#e3bcc2] bg-[#faeff1] px-2.5 py-0.5 text-xs font-semibold text-[#8b2635]">
+                      تغيير غير محفوظ — اضغط «حفظ الاختيار»
+                    </span>
+                  </div>
+                  <div class="grid gap-3 sm:grid-cols-2" role="group" aria-label="اختيار الشعبة">
+                    <button type="button" class="track-card" data-track="علمي" aria-pressed="false">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#eef4fa] text-[#0f4c81]">
+                        <i data-lucide="atom" class="h-5 w-5" aria-hidden="true"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-base font-bold text-[#141c24]">الشعبة العلمية</span>
+                        <span class="mt-0.5 block text-xs leading-5 text-[#5b6773]">الرياضيات، الفيزياء، الكيمياء، والأحياء</span>
+                      </span>
+                      <span class="track-check" aria-hidden="true">
+                        <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                      </span>
+                    </button>
+
+                    <button type="button" class="track-card" data-track="أدبي" aria-pressed="false">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#faeff1] text-[#8b2635]">
+                        <i data-lucide="book-open" class="h-5 w-5" aria-hidden="true"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-base font-bold text-[#141c24]">الشعبة الأدبية</span>
+                        <span class="mt-0.5 block text-xs leading-5 text-[#5b6773]">التاريخ، الجغرافيا، الفلسفة، والعلوم الاجتماعية</span>
+                      </span>
+                      <span class="track-check" aria-hidden="true">
+                        <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                      </span>
+                    </button>
+                  </div>
+
+                  <!-- Keep native select synchronized for accessibility & form compatibility -->
+                  <select id="selectedTrack" name="selectedTrack" class="sr-only" aria-label="الشعبة الجديدة" tabindex="-1">
+                    <option value="">اختر الشعبة</option>
+                    <option value="علمي">علمي</option>
+                    <option value="أدبي">أدبي</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <p class="text-xs text-[#5b6773]">يمكنك تحديث اختيارك لاحقًا قبل إغلاق فترة التسجيل.</p>
+                  <button
+                    id="saveButton"
+                    type="submit"
+                    class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0f4c81] px-7 text-sm font-semibold text-white transition hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  >
+                    <i data-lucide="check-circle-2" class="h-4 w-4" aria-hidden="true"></i>
+                    حفظ الاختيار
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#eceae2] pt-4 text-xs text-[#5b6773]">
+              <span>الاستخدام متاح لطلاب المدرسة المسجلين بالرقم المدني.</span>
+              <a href="about.html" class="hidden font-semibold text-[#0f4c81] underline-offset-4 hover:underline">
+                اطلع على خطوات التشعيب
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </main>
 
-    <script src="js/shared.js?v=20261225"></script>
-    <script src="js/student.js?v=20261225"></script>
+    <script src="js/shared.js?v=20261226"></script>
+    <script src="js/student.js?v=20261226"></script>
   </body>
 </html>

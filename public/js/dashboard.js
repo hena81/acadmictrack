@@ -122,8 +122,8 @@ function activateTab(tab, options = { updateUrl: true }) {
     button.setAttribute("aria-selected", active ? "true" : "false");
     button.setAttribute("tabindex", active ? "0" : "-1");
     button.className = active
-      ? "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#0d6b62] shadow-sm transition"
-      : "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-[#526563] transition hover:text-[#112221]";
+      ? "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-[#141c24] shadow-sm transition"
+      : "tab-button inline-flex h-10 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold text-[#5b6773] transition hover:text-[#141c24]";
   });
 
   if (options.updateUrl) {
@@ -276,19 +276,19 @@ function renderStudents() {
 
   $("#studentsTable").innerHTML = rows.length
     ? rows.map((student) => `
-      <tr class="transition hover:bg-[#f8faf9]">
-        <td class="tabular-nums whitespace-nowrap px-4 py-3 font-semibold text-[#112221]">${escapeHtml(student.civilId)}</td>
-        <td class="min-w-48 px-4 py-3 text-[#112221]">${escapeHtml(student.name)}</td>
-        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(student.grade)}</td>
-        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(student.section)}</td>
+      <tr class="transition hover:bg-[#f9f8f4]">
+        <td class="tabular-nums whitespace-nowrap px-4 py-3 font-semibold text-[#141c24]">${escapeHtml(student.civilId)}</td>
+        <td class="min-w-48 px-4 py-3 text-[#141c24]">${escapeHtml(student.name)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4652]">${escapeHtml(student.grade)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4652]">${escapeHtml(student.section)}</td>
         <td class="whitespace-nowrap px-4 py-3">${trackBadge(student.selectedTrack || "-")}</td>
         <td class="whitespace-nowrap px-4 py-3">
           <div class="flex items-center gap-2">
-            <button type="button" data-action="edit" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+            <button type="button" data-action="edit" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-md border border-[#b8cfe4] bg-[#eef4fa] px-3 text-xs font-semibold text-[#0f4c81] transition hover:bg-[#dce9f5]">
               <i data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>
               تعديل
             </button>
-            <button type="button" data-action="delete" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+            <button type="button" data-action="delete" data-id="${student.id}" class="inline-flex h-8 items-center gap-1 rounded-md border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
               <i data-lucide="trash" class="h-3.5 w-3.5" aria-hidden="true"></i>
               حذف
             </button>
@@ -347,11 +347,11 @@ function renderStudentStats() {
 function trackBadge(value) {
   const text = value || "-";
   const color = text === "علمي"
-    ? "bg-[#e6f3f1] text-[#0d6b62] border-[#b6dbd6]"
+    ? "bg-[#eef4fa] text-[#0f4c81] border-[#b8cfe4]"
     : text === "أدبي"
-      ? "bg-[#fcf3e6] text-[#834b09] border-[#ebd1ab]"
-      : "bg-[#f4f6f5] text-[#526563] border-[#d5dedb]";
-  return `<span class="inline-flex rounded-full border px-3 py-0.5 text-xs font-semibold ${color}">${escapeHtml(text)}</span>`;
+      ? "bg-[#faeff1] text-[#8b2635] border-[#e3bcc2]"
+      : "bg-[#f9f8f4] text-[#5b6773] border-[#dfdcd3]";
+  return `<span class="inline-flex rounded-md border px-2.5 py-0.5 text-xs font-semibold ${color}">${escapeHtml(text)}</span>`;
 }
 
 function handleStudentTableClick(event) {
@@ -540,19 +540,19 @@ function renderUsers() {
   $("#usersCount").textContent = `${dashboard.users.length} مستخدم`;
   $("#usersTable").innerHTML = dashboard.users.length
     ? dashboard.users.map((user) => `
-      <tr class="transition hover:bg-[#f8faf9]">
-        <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#112221]">${escapeHtml(user.fullName)}</td>
-        <td class="whitespace-nowrap px-4 py-3 text-[#3b4f4d]">${escapeHtml(user.username)}</td>
+      <tr class="transition hover:bg-[#f9f8f4]">
+        <td class="whitespace-nowrap px-4 py-3 font-semibold text-[#141c24]">${escapeHtml(user.fullName)}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-[#3b4652]">${escapeHtml(user.username)}</td>
         <td class="whitespace-nowrap px-4 py-3">
-          <span class="inline-flex rounded-full border border-[#b6dbd6] bg-[#e6f3f1] px-3 py-0.5 text-xs font-semibold text-[#0d6b62]">${escapeHtml(user.role || "admin")}</span>
+          <span class="inline-flex rounded-md border border-[#b8cfe4] bg-[#eef4fa] px-2.5 py-0.5 text-xs font-semibold text-[#0f4c81]">${escapeHtml(user.role || "admin")}</span>
         </td>
         <td class="whitespace-nowrap px-4 py-3">
           <div class="flex items-center gap-2">
-            <button type="button" data-action="edit" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#b6dbd6] bg-[#e6f3f1] px-3 text-xs font-semibold text-[#0d6b62] transition hover:bg-[#d5ebe7]">
+            <button type="button" data-action="edit" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-md border border-[#b8cfe4] bg-[#eef4fa] px-3 text-xs font-semibold text-[#0f4c81] transition hover:bg-[#dce9f5]">
               <i data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>
               تعديل
             </button>
-            <button type="button" data-action="delete" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
+            <button type="button" data-action="delete" data-id="${user.id}" class="inline-flex h-8 items-center gap-1 rounded-md border border-[#fecdca] bg-[#fef3f2] px-3 text-xs font-semibold text-[#b42318] transition hover:bg-[#fee4e2]">
               <i data-lucide="trash" class="h-3.5 w-3.5" aria-hidden="true"></i>
               حذف
             </button>

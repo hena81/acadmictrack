@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f6f5" />
+    <meta name="theme-color" content="#f9f8f4" />
     <title>عن المشروع ودليل الاستخدام | نظام اختيار الشعبة الدراسية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
       tailwind = {
         config: {
           theme: {
             extend: {
               fontFamily: {
-                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"]
+                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"],
+                display: ["Amiri", "IBM Plex Sans Arabic", "Georgia", "serif"]
               }
             }
           }
@@ -23,7 +24,7 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261225" />
+    <link rel="stylesheet" href="css/theme.css?v=20261226" />
     <style>
       @media print {
         header, nav, footer, .no-print {
@@ -37,34 +38,34 @@
         }
         .surface-card {
           box-shadow: none !important;
-          border-color: #d9e1de !important;
+          border-color: #dfdcd3 !important;
         }
       }
     </style>
   </head>
-  <body class="academic-canvas min-h-screen font-sans text-[#112221] antialiased selection:bg-[#0d6b62] selection:text-white">
+  <body class="academic-canvas min-h-screen font-sans text-[#141c24] antialiased selection:bg-[#0f4c81] selection:text-white">
     <a href="#main-content" class="skip-link no-print">تخطي إلى المحتوى الرئيسي</a>
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 border-b border-[#d5dedb] bg-white/90 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-[#dfdcd3] bg-[#f9f8f4]/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-xl">
-          <img class="school-logo h-11 w-11 shrink-0 rounded-xl border border-[#d5dedb] bg-white object-contain p-1" width="44" height="44" src="assets/logo.svg" alt="شعار المدرسة" />
+        <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-lg">
+          <img class="school-logo h-11 w-11 shrink-0 rounded-lg border border-[#dfdcd3] bg-white object-contain p-1" width="44" height="44" src="assets/logo.svg" alt="شعار المدرسة" />
           <div class="min-w-0">
-            <h1 class="school-name truncate text-base font-bold text-[#112221] sm:text-lg"></h1>
-            <p class="truncate text-xs text-[#667876]">التوثيق ودليل الاستخدام</p>
+            <h1 class="school-name truncate text-base font-bold text-[#141c24] sm:text-lg"></h1>
+            <p class="truncate text-xs text-[#5b6773]">التوثيق ودليل الاستخدام</p>
           </div>
         </a>
 
         <div class="no-print flex flex-wrap items-center gap-2">
-          <button onclick="window.print()" class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#d9e1de] bg-white px-3 text-sm font-medium text-[#435755] transition hover:border-[#0d6b62] hover:text-[#0d6b62]">
+          <button onclick="window.print()" class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3 text-sm font-medium text-[#3b4652] transition hover:border-[#0f4c81] hover:text-[#0f4c81]">
             <i data-lucide="printer" class="h-4 w-4"></i>
             <span class="hidden sm:inline">طباعة الدليل</span>
           </button>
-          <a href="admin-login.html" class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#d9e1de] bg-[#f4f6f5] px-3 text-sm font-medium text-[#112221] transition hover:border-[#0d6b62] hover:bg-white hover:text-[#0d6b62]">
-            <i data-lucide="shield" class="h-4 w-4"></i>
+          <a href="admin-login.html" class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#dfdcd3] bg-white px-3 text-sm font-medium text-[#141c24] transition hover:border-[#141c24] hover:bg-[#f1efe9]">
+            <i data-lucide="shield" class="h-4 w-4 text-[#5b6773]"></i>
             <span class="hidden sm:inline">الإدارة</span>
           </a>
-          <a href="index.html" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0d6b62] px-4 text-sm font-semibold text-white transition hover:bg-[#09554e]">
+          <a href="index.html" class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#141c24] px-4 text-sm font-semibold text-white transition hover:bg-[#0f4c81]">
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
             <span>بوابة الطالب</span>
           </a>
@@ -72,14 +73,14 @@
       </div>
 
       <!-- Anchor Sub-navigation -->
-      <nav class="no-print border-t border-[#e8eeec] bg-[#f8faf9]/90 px-4 sm:px-6" aria-label="أقسام الدليل">
-        <div class="no-scrollbar mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto py-2 text-xs font-medium text-[#435755] sm:text-sm">
-          <a href="#overview" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">نظرة عامة</a>
-          <a href="#audience" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">الفئات المستهدفة</a>
-          <a href="#guide" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">دليل الاستخدام</a>
-          <a href="#ai-tech" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">تقنيات البناء</a>
-          <a href="#impact" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">الأثر والمقارنة</a>
-          <a href="#metrics" class="shrink-0 rounded-lg px-3 py-1.5 transition hover:bg-white hover:text-[#0d6b62]">مؤشرات النجاح</a>
+      <nav class="no-print border-t border-[#dfdcd3] bg-[#f1efe9]/80 px-4 sm:px-6" aria-label="أقسام الدليل">
+        <div class="no-scrollbar mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto py-2 text-xs font-medium text-[#3b4652] sm:text-sm">
+          <a href="#overview" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">نظرة عامة</a>
+          <a href="#audience" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">الفئات المستهدفة</a>
+          <a href="#guide" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">دليل الاستخدام</a>
+          <a href="#ai-tech" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">تقنيات البناء</a>
+          <a href="#impact" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">الأثر والمقارنة</a>
+          <a href="#metrics" class="shrink-0 rounded-md px-3 py-1.5 transition hover:bg-white hover:text-[#0f4c81]">مؤشرات النجاح</a>
         </div>
       </nav>
     </header>
@@ -87,27 +88,28 @@
     <main id="main-content" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <!-- Hero -->
       <section id="overview" class="animate-enter mb-16 scroll-mt-32">
-        <div class="relative overflow-hidden rounded-2xl bg-[#0b4f49] p-7 text-white sm:p-10 lg:p-12">
-          <div
-            class="pointer-events-none absolute inset-0 opacity-[0.14]"
-            style="background-image: radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 26px 26px;"
-          ></div>
+        <div class="relative overflow-hidden rounded-xl bg-[#141c24] p-7 text-white sm:p-10 lg:p-12">
+          <!-- Two-track top rule -->
+          <div class="pointer-events-none absolute inset-x-0 top-0 flex h-1.5" aria-hidden="true">
+            <div class="w-1/2 bg-[#0f4c81]"></div>
+            <div class="w-1/2 bg-[#8b2635]"></div>
+          </div>
 
           <div class="relative z-10 max-w-3xl">
-            <p class="text-sm font-medium text-[#b6dbd6]">مشروع التحول الرقمي المدرسي</p>
-            <h2 class="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+            <p class="text-sm font-medium text-[#b8cfe4]">مشروع التحول الرقمي المدرسي</p>
+            <h2 class="font-display mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.85rem]">
               نظام اختيار الشعبة الدراسية للمسارين العلمي والأدبي
             </h2>
-            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#d8ece9] sm:text-base">
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#cfd8e0] sm:text-base">
               منظومة إلكترونية متكاملة تنقل عملية تشعيب الطلاب من الاستمارات الورقية والفرز اليدوي إلى بوابة رقمية دقيقة؛ يختار الطالب مساره خلال ثوانٍ، وتتابع الإدارة النسب الحية وتصدّر كشوف Excel مباشرة.
             </p>
 
             <div class="no-print mt-8 flex flex-wrap items-center gap-3">
-              <a href="index.html" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#0b4f49] transition hover:bg-[#e6f3f1]">
+              <a href="index.html" class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[#141c24] transition hover:bg-[#eef4fa] hover:text-[#0f4c81]">
                 <i data-lucide="compass" class="h-4 w-4"></i>
                 تجربة بوابة الطالب
               </a>
-              <a href="#guide" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/15">
+              <a href="#guide" class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/15">
                 <i data-lucide="book-open" class="h-4 w-4"></i>
                 خطوات الاستخدام
               </a>
@@ -118,19 +120,19 @@
           <div class="relative z-10 mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-7 sm:grid-cols-4">
             <div>
               <p class="tabular-nums text-2xl font-bold text-white sm:text-3xl">100%</p>
-              <p class="mt-1 text-xs text-[#b6dbd6]">إنجاز رقمي بدون أوراق</p>
+              <p class="mt-1 text-xs text-[#b7c2cd]">إنجاز رقمي بدون أوراق</p>
             </div>
             <div>
               <p class="tabular-nums text-2xl font-bold text-white sm:text-3xl">0%</p>
-              <p class="mt-1 text-xs text-[#b6dbd6]">تكرار في أرقام الهوية</p>
+              <p class="mt-1 text-xs text-[#b7c2cd]">تكرار في أرقام الهوية</p>
             </div>
             <div>
               <p class="text-2xl font-bold text-white sm:text-3xl">أقل من 30</p>
-              <p class="mt-1 text-xs text-[#b6dbd6]">ثانية لتسجيل كل طالب</p>
+              <p class="mt-1 text-xs text-[#b7c2cd]">ثانية لتسجيل كل طالب</p>
             </div>
             <div>
               <p class="text-2xl font-bold text-white sm:text-3xl">فوري</p>
-              <p class="mt-1 text-xs text-[#b6dbd6]">تصدير كشوف Excel</p>
+              <p class="mt-1 text-xs text-[#b7c2cd]">تصدير كشوف Excel</p>
             </div>
           </div>
         </div>
@@ -138,77 +140,77 @@
 
       <!-- 1. Target Audience -->
       <section id="audience" class="mb-16 scroll-mt-32">
-        <div class="mb-7 border-b border-[#d9e1de] pb-4">
-          <h2 class="text-2xl font-bold text-[#112221] sm:text-3xl">الفئات المستهدفة من المشروع</h2>
-          <p class="mt-1.5 text-sm text-[#435755] sm:text-base">
+        <div class="mb-7 border-b border-[#dfdcd3] pb-4">
+          <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">الفئات المستهدفة من المشروع</h2>
+          <p class="mt-1.5 text-sm text-[#3b4652] sm:text-base">
             يخدم النظام أطراف المنظومة التعليمية كافة داخل المدرسة ويُسهّل مهامهم اليومية.
           </p>
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="surface-card flex flex-col border-t-[3px] border-t-[#0d6b62] p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6f3f1] text-[#0d6b62]">
+        <div class="surface-card grid divide-y divide-[#dfdcd3] sm:grid-cols-2 sm:divide-x sm:divide-x-reverse sm:divide-y-0 lg:grid-cols-4">
+          <article class="flex flex-col p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4fa] text-[#0f4c81]">
               <i data-lucide="graduation-cap" class="h-5 w-5"></i>
             </span>
-            <h3 class="mt-4 text-base font-bold text-[#112221]">المتعلمون والطلاب</h3>
-            <p class="mt-2.5 text-sm leading-7 text-[#435755]">
+            <h3 class="mt-4 text-base font-bold text-[#141c24]">المتعلمون والطلاب</h3>
+            <p class="mt-2.5 text-sm leading-7 text-[#3b4652]">
               طلاب الصفوف المنتقلة لمرحلة التشعيب، حيث يسجّلون اختيارهم الأكاديمي بخصوصية ومرونة من أي جهاز دون حرج.
             </p>
-            <p class="mt-auto pt-4 text-xs font-semibold text-[#0d6b62]">تسجيل ذاتي بالرقم المدني</p>
+            <p class="mt-auto pt-4 text-xs font-semibold text-[#0f4c81]">تسجيل ذاتي بالرقم المدني</p>
           </article>
 
-          <article class="surface-card flex flex-col border-t-[3px] border-t-[#0d6b62] p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6f3f1] text-[#0d6b62]">
+          <article class="flex flex-col p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4fa] text-[#0f4c81]">
               <i data-lucide="book-open-check" class="h-5 w-5"></i>
             </span>
-            <h3 class="mt-4 text-base font-bold text-[#112221]">المعلمون ورؤساء الأقسام</h3>
-            <p class="mt-2.5 text-sm leading-7 text-[#435755]">
+            <h3 class="mt-4 text-base font-bold text-[#141c24]">المعلمون ورؤساء الأقسام</h3>
+            <p class="mt-2.5 text-sm leading-7 text-[#3b4652]">
               أقسام المواد العلمية والأدبية للاطلاع المبكر على أعداد الطلبة وتجهيز المختبرات والخطط والأنصبة الدراسية.
             </p>
-            <p class="mt-auto pt-4 text-xs font-semibold text-[#0d6b62]">تخطيط دقيق للمناهج</p>
+            <p class="mt-auto pt-4 text-xs font-semibold text-[#0f4c81]">تخطيط دقيق للمناهج</p>
           </article>
 
-          <article class="surface-card flex flex-col border-t-[3px] border-t-[#b4690e] p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fcf3e6] text-[#b4690e]">
+          <article class="flex flex-col p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#faeff1] text-[#8b2635]">
               <i data-lucide="building-2" class="h-5 w-5"></i>
             </span>
-            <h3 class="mt-4 text-base font-bold text-[#112221]">الإدارة المدرسية والتوجيه</h3>
-            <p class="mt-2.5 text-sm leading-7 text-[#435755]">
+            <h3 class="mt-4 text-base font-bold text-[#141c24]">الإدارة المدرسية والتوجيه</h3>
+            <p class="mt-2.5 text-sm leading-7 text-[#3b4652]">
               المدير والوكلاء ولجنة التشعيب لمتابعة نسب الإقبال لحظيًا وتصدير كشوف جاهزة للرفع إلى الوزارة.
             </p>
-            <p class="mt-auto pt-4 text-xs font-semibold text-[#b4690e]">إحصاءات فورية وتصدير رسمي</p>
+            <p class="mt-auto pt-4 text-xs font-semibold text-[#8b2635]">إحصاءات فورية وتصدير رسمي</p>
           </article>
 
-          <article class="surface-card flex flex-col border-t-[3px] border-t-[#b4690e] p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fcf3e6] text-[#b4690e]">
+          <article class="flex flex-col p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#faeff1] text-[#8b2635]">
               <i data-lucide="heart-handshake" class="h-5 w-5"></i>
             </span>
-            <h3 class="mt-4 text-base font-bold text-[#112221]">أولياء الأمور</h3>
-            <p class="mt-2.5 text-sm leading-7 text-[#435755]">
+            <h3 class="mt-4 text-base font-bold text-[#141c24]">أولياء الأمور</h3>
+            <p class="mt-2.5 text-sm leading-7 text-[#3b4652]">
               لمتابعة وتأكيد خيارات أبنائهم الأكاديمية بشفافية واطمئنان دون خشية ضياع الاستمارة أو خطأ التدوين.
             </p>
-            <p class="mt-auto pt-4 text-xs font-semibold text-[#b4690e]">شفافية لمسار الطالب</p>
+            <p class="mt-auto pt-4 text-xs font-semibold text-[#8b2635]">شفافية لمسار الطالب</p>
           </article>
         </div>
       </section>
 
       <!-- 2. Usage Guide (True sequence: numbered markers are appropriate here) -->
       <section id="guide" class="mb-16 scroll-mt-32">
-        <div class="mb-7 border-b border-[#d9e1de] pb-4">
-          <h2 class="text-2xl font-bold text-[#112221] sm:text-3xl">دليل الاستخدام المبسط</h2>
-          <p class="mt-1.5 text-sm text-[#435755] sm:text-base">
+        <div class="mb-7 border-b border-[#dfdcd3] pb-4">
+          <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">دليل الاستخدام المبسط</h2>
+          <p class="mt-1.5 text-sm text-[#3b4652] sm:text-base">
             خطوات واضحة للطلاب والإدارة المدرسية لا تحتاج إلى تدريب تقني مسبق.
           </p>
         </div>
 
         <!-- Student Flow -->
         <div class="surface-card mb-6 p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8eeec] pb-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#eceae2] pb-5">
             <div>
-              <h3 class="text-lg font-bold text-[#112221] sm:text-xl">خطوات الطالب لتسجيل الرغبة</h3>
-              <p class="mt-0.5 text-xs text-[#667876]">عبر الصفحة الرئيسية لبوابة الطالب</p>
+              <h3 class="text-lg font-bold text-[#141c24] sm:text-xl">خطوات الطالب لتسجيل الرغبة</h3>
+              <p class="mt-0.5 text-xs text-[#5b6773]">عبر الصفحة الرئيسية لبوابة الطالب</p>
             </div>
-            <a href="index.html" class="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-[#0d6b62] hover:underline">
+            <a href="index.html" class="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c81] hover:underline">
               <span>فتح بوابة الطالب</span>
               <i data-lucide="external-link" class="h-4 w-4"></i>
             </a>
@@ -216,30 +218,30 @@
 
           <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <li class="flex flex-col">
-              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d6b62] text-sm font-bold text-white">1</span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">إدخال الرقم المدني</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#141c24] text-sm font-bold text-white">1</span>
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">إدخال الرقم المدني</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 أدخل رقمك المدني في مربع البحث، سواء بالأرقام العربية أو الإنجليزية.
               </p>
             </li>
             <li class="flex flex-col">
-              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d6b62] text-sm font-bold text-white">2</span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">عرض بيانات الطالب</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#141c24] text-sm font-bold text-white">2</span>
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">عرض بيانات الطالب</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 اضغط زر «بحث» للتحقق من الاسم الكامل والصف والشعبة الحالية واختيارك المسجل مسبقًا.
               </p>
             </li>
             <li class="flex flex-col">
-              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d6b62] text-sm font-bold text-white">3</span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">اختيار بطاقة المسار</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#141c24] text-sm font-bold text-white">3</span>
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">اختيار بطاقة المسار</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 اختر بين بطاقة <strong>الشعبة العلمية</strong> أو بطاقة <strong>الشعبة الأدبية</strong> بنقرة واحدة واضحة.
               </p>
             </li>
             <li class="flex flex-col">
-              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d6b62] text-sm font-bold text-white">4</span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">حفظ الاختيار</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <span class="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#141c24] text-sm font-bold text-white">4</span>
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">حفظ الاختيار</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 اضغط «حفظ الاختيار» لتوثيق رغبتك فورًا مع ظهور إشعار التأكيد وتحديث الشارة المسجّلة.
               </p>
             </li>
@@ -248,12 +250,12 @@
 
         <!-- Admin Flow -->
         <div class="surface-card p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8eeec] pb-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#eceae2] pb-5">
             <div>
-              <h3 class="text-lg font-bold text-[#112221] sm:text-xl">خطوات الإدارة المدرسية ولجنة التشعيب</h3>
-              <p class="mt-0.5 text-xs text-[#667876]">عبر لوحة التحكم الإدارية</p>
+              <h3 class="text-lg font-bold text-[#141c24] sm:text-xl">خطوات الإدارة المدرسية ولجنة التشعيب</h3>
+              <p class="mt-0.5 text-xs text-[#5b6773]">عبر لوحة التحكم الإدارية</p>
             </div>
-            <a href="admin-login.html" class="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-[#0d6b62] hover:underline">
+            <a href="admin-login.html" class="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c81] hover:underline">
               <span>دخول لوحة التحكم</span>
               <i data-lucide="external-link" class="h-4 w-4"></i>
             </a>
@@ -261,50 +263,50 @@
 
           <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf1ef] text-[#112221]">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#f1efe9] text-[#141c24]">
                 <i data-lucide="file-up" class="h-4 w-4"></i>
               </span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">استيراد كشوف الطلاب</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">استيراد كشوف الطلاب</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 رفع ملف Excel واحد يضم الرقم المدني والاسم والصف والشعبة لإضافة الطلاب دفعة واحدة.
               </p>
             </div>
             <div>
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf1ef] text-[#112221]">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#f1efe9] text-[#141c24]">
                 <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
               </span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">متابعة التوزيع الحيّ</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">متابعة التوزيع الحيّ</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 مراقبة شريط التوزيع والعدادات الفورية بين العلمي والأدبي ومن لم يحدد اختياره بعد.
               </p>
             </div>
             <div>
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf1ef] text-[#112221]">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#f1efe9] text-[#141c24]">
                 <i data-lucide="search" class="h-4 w-4"></i>
               </span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">البحث والتعديل المباشر</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">البحث والتعديل المباشر</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
                 البحث عن أي طالب بالرقم المدني أو الاسم أو الصف وتعديل بياناته أو إدارتها بصلاحيات آمنة.
               </p>
             </div>
             <div>
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf1ef] text-[#112221]">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#f1efe9] text-[#141c24]">
                 <i data-lucide="file-down" class="h-4 w-4"></i>
               </span>
-              <h4 class="mt-3 text-sm font-bold text-[#112221]">تصدير الكشوف المفرزة</h4>
-              <p class="mt-1.5 text-xs leading-6 text-[#435755]">
-                تنزيل ملف <code class="rounded bg-[#edf1ef] px-1.5 py-0.5 text-[11px] font-medium text-[#112221]">students.xlsx</code> جاهزًا للطباعة أو الأرشفة بضغطة زر.
+              <h4 class="mt-3 text-sm font-bold text-[#141c24]">تصدير الكشوف المفرزة</h4>
+              <p class="mt-1.5 text-xs leading-6 text-[#3b4652]">
+                تنزيل ملف <code class="rounded bg-[#f1efe9] px-1.5 py-0.5 text-[11px] font-medium text-[#141c24]">students.xlsx</code> جاهزًا للطباعة أو الأرشفة بضغطة زر.
               </p>
             </div>
           </div>
 
-          <div class="mt-7 rounded-xl border-r-4 border-[#b4690e] bg-[#fcf3e6] px-5 py-4">
-            <h4 class="flex items-center gap-2 text-sm font-bold text-[#112221]">
-              <i data-lucide="lightbulb" class="h-4 w-4 text-[#b4690e]"></i>
+          <div class="mt-7 rounded-lg border-r-4 border-[#8b2635] bg-[#faeff1] px-5 py-4">
+            <h4 class="flex items-center gap-2 text-sm font-bold text-[#141c24]">
+              <i data-lucide="lightbulb" class="h-4 w-4 text-[#8b2635]"></i>
               سيناريو تطبيقي في المدرسة
             </h4>
-            <p class="mt-1.5 text-xs leading-7 text-[#435755] sm:text-sm">
-              رفعت المدرسة كشفًا يضم <strong class="text-[#112221]">350 طالبًا</strong> في الصف العاشر وأرسلت رابط البوابة للطلاب. خلال 48 ساعة سجّل 340 طالبًا رغباتهم ذاتيًا، فأظهرت اللوحة اختيار <strong class="text-[#0d6b62]">210 للعلمي (62%)</strong> و<strong class="text-[#b4690e]">130 للأدبي (38%)</strong>، وحدّدت أسماء الـ 10 طلاب المتبقين للتواصل معهم قبل استخراج الكشف النهائي.
+            <p class="mt-1.5 text-xs leading-7 text-[#3b4652] sm:text-sm">
+              رفعت المدرسة كشفًا يضم <strong class="text-[#141c24]">350 طالبًا</strong> في الصف العاشر وأرسلت رابط البوابة للطلاب. خلال 48 ساعة سجّل 340 طالبًا رغباتهم ذاتيًا، فأظهرت اللوحة اختيار <strong class="text-[#0f4c81]">210 للعلمي (62%)</strong> و<strong class="text-[#8b2635]">130 للأدبي (38%)</strong>، وحدّدت أسماء الـ 10 طلاب المتبقين للتواصل معهم قبل استخراج الكشف النهائي.
             </p>
           </div>
         </div>
@@ -312,73 +314,73 @@
 
       <!-- 3. Technologies & AI Tools -->
       <section id="ai-tech" class="mb-16 scroll-mt-32">
-        <div class="mb-7 border-b border-[#d9e1de] pb-4">
-          <h2 class="text-2xl font-bold text-[#112221] sm:text-3xl">أدوات الذكاء الاصطناعي وتقنيات البناء</h2>
-          <p class="mt-1.5 text-sm text-[#435755] sm:text-base">
+        <div class="mb-7 border-b border-[#dfdcd3] pb-4">
+          <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">أدوات الذكاء الاصطناعي وتقنيات البناء</h2>
+          <p class="mt-1.5 text-sm text-[#3b4652] sm:text-base">
             توظيف عملي لأدوات الذكاء الاصطناعي في هندسة الخادم وتصميم تجربة استخدام عربية متكاملة.
           </p>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-2">
           <div class="surface-card flex flex-col p-6 sm:p-7">
-            <div class="flex items-center gap-3.5 border-b border-[#e8eeec] pb-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f3f1] text-[#0d6b62]">
+            <div class="flex items-center gap-3.5 border-b border-[#eceae2] pb-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#eef4fa] text-[#0f4c81]">
                 <i data-lucide="cpu" class="h-5 w-5"></i>
               </span>
               <div>
-                <h3 class="text-lg font-bold text-[#112221]">هندسة البرمجيات بمساعدة الذكاء الاصطناعي</h3>
-                <p class="text-xs text-[#667876]">Google Gemini / Antigravity Agent</p>
+                <h3 class="text-lg font-bold text-[#141c24]">هندسة البرمجيات بمساعدة الذكاء الاصطناعي</h3>
+                <p class="text-xs text-[#5b6773]">Google Gemini / Antigravity Agent</p>
               </div>
             </div>
 
-            <dl class="mt-5 space-y-4 text-sm leading-7 text-[#435755]">
+            <dl class="mt-5 space-y-4 text-sm leading-7 text-[#3b4652]">
               <div>
-                <dt class="font-semibold text-[#112221]">الغرض</dt>
+                <dt class="font-semibold text-[#141c24]">الغرض</dt>
                 <dd class="mt-0.5 text-xs sm:text-sm">تطوير خادم مستقل وواجهات API سريعة دون تعقيد قواعد بيانات خارجية ثقيلة.</dd>
               </div>
               <div>
-                <dt class="font-semibold text-[#112221]">التوظيف الفعلي</dt>
+                <dt class="font-semibold text-[#141c24]">التوظيف الفعلي</dt>
                 <dd class="mt-1">
                   <ul class="list-disc space-y-1 pr-5 text-xs sm:text-sm">
-                    <li>بناء خادم Node.js متكامل (<code class="rounded bg-[#edf1ef] px-1 py-0.5 text-[11px] text-[#112221]">server.js</code>) مع تخزين JSON ونسخ احتياطية تلقائية.</li>
-                    <li>تطبيع الأرقام العربية والمشرقية تلقائيًا (<code class="rounded bg-[#edf1ef] px-1 py-0.5 text-[11px] text-[#112221]">normalizeDigits</code>) لمنع أخطاء البحث.</li>
+                    <li>بناء خادم Node.js متكامل (<code class="rounded bg-[#f1efe9] px-1 py-0.5 text-[11px] text-[#141c24]">server.js</code>) مع تخزين JSON ونسخ احتياطية تلقائية.</li>
+                    <li>تطبيع الأرقام العربية والمشرقية تلقائيًا (<code class="rounded bg-[#f1efe9] px-1 py-0.5 text-[11px] text-[#141c24]">normalizeDigits</code>) لمنع أخطاء البحث.</li>
                     <li>تكامل SheetJS لاستيراد وتصدير ملفات Excel بدعم كامل للعربية.</li>
                   </ul>
                 </dd>
               </div>
-              <div class="rounded-xl bg-[#e6f3f1]/70 px-4 py-3 text-xs font-medium text-[#09554e] sm:text-sm">
+              <div class="rounded-lg bg-[#eef4fa] px-4 py-3 text-xs font-medium text-[#0b3a63] sm:text-sm">
                 <strong>القيمة المضافة:</strong> اختصار وقت التطوير والاختبار وإنتاج بنية برمجية واضحة وسهلة النشر.
               </div>
             </dl>
           </div>
 
           <div class="surface-card flex flex-col p-6 sm:p-7">
-            <div class="flex items-center gap-3.5 border-b border-[#e8eeec] pb-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fcf3e6] text-[#b4690e]">
+            <div class="flex items-center gap-3.5 border-b border-[#eceae2] pb-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#faeff1] text-[#8b2635]">
                 <i data-lucide="layout" class="h-5 w-5"></i>
               </span>
               <div>
-                <h3 class="text-lg font-bold text-[#112221]">تصميم تجربة المستخدم العربية (RTL UI/UX)</h3>
-                <p class="text-xs text-[#667876]">نظام تصميم موحّد ومتجاوب</p>
+                <h3 class="text-lg font-bold text-[#141c24]">تصميم تجربة المستخدم العربية (RTL UI/UX)</h3>
+                <p class="text-xs text-[#5b6773]">نظام تصميم موحّد ومتجاوب</p>
               </div>
             </div>
 
-            <dl class="mt-5 space-y-4 text-sm leading-7 text-[#435755]">
+            <dl class="mt-5 space-y-4 text-sm leading-7 text-[#3b4652]">
               <div>
-                <dt class="font-semibold text-[#112221]">الغرض</dt>
+                <dt class="font-semibold text-[#141c24]">الغرض</dt>
                 <dd class="mt-0.5 text-xs sm:text-sm">تقديم واجهة واضحة وهادئة تناسب الطلاب والمعلمين على الهواتف والحواسيب.</dd>
               </div>
               <div>
-                <dt class="font-semibold text-[#112221]">التوظيف الفعلي</dt>
+                <dt class="font-semibold text-[#141c24]">التوظيف الفعلي</dt>
                 <dd class="mt-1">
                   <ul class="list-disc space-y-1 pr-5 text-xs sm:text-sm">
-                    <li>بناء نظام ألوان دلالي يميّز المسار العلمي (الأخضر الأكاديمي) والأدبي (الأصفر العسلي).</li>
-                    <li>استخدام خط IBM Plex Sans Arabic مع أرقام متناسقة الجداول لسهولة قراءة البيانات.</li>
+                    <li>بناء نظام ألوان دلالي يميّز المسار العلمي (الأزرق الأكاديمي) والأدبي (العنابي الأدبي).</li>
+                    <li>الجمع بين خط Amiri للعناوين وIBM Plex Sans Arabic للبيانات مع أرقام متناسقة الجداول.</li>
                     <li>بطاقات اختيار تفاعلية وشريط توزيع حيّ وتنبيهات فورية واضحة لكل إجراء.</li>
                   </ul>
                 </dd>
               </div>
-              <div class="rounded-xl bg-[#fcf3e6] px-4 py-3 text-xs font-medium text-[#965609] sm:text-sm">
+              <div class="rounded-lg bg-[#faeff1] px-4 py-3 text-xs font-medium text-[#6d1d29] sm:text-sm">
                 <strong>القيمة المضافة:</strong> تجربة استخدام سلسة وخالية من التشتت دون الحاجة لشرح تقني مطوّل.
               </div>
             </dl>
@@ -388,32 +390,32 @@
 
       <!-- 4. Impact & Comparison -->
       <section id="impact" class="mb-16 scroll-mt-32">
-        <div class="mb-7 border-b border-[#d9e1de] pb-4">
-          <h2 class="text-2xl font-bold text-[#112221] sm:text-3xl">الأثر التعليمي وحل التحديات</h2>
-          <p class="mt-1.5 text-sm text-[#435755] sm:text-base">
+        <div class="mb-7 border-b border-[#dfdcd3] pb-4">
+          <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">الأثر التعليمي وحل التحديات</h2>
+          <p class="mt-1.5 text-sm text-[#3b4652] sm:text-base">
             مقارنة واضحة بين واقع التشعيب الورقي التقليدي والنظام الرقمي الحالي.
           </p>
         </div>
 
         <!-- Problem Summary -->
         <div class="surface-card mb-6 border-r-4 border-r-[#b42318] p-6">
-          <h3 class="text-base font-bold text-[#112221] sm:text-lg">أبرز تحديات الطريقة الورقية السابقة</h3>
+          <h3 class="text-base font-bold text-[#141c24] sm:text-lg">أبرز تحديات الطريقة الورقية السابقة</h3>
           <div class="mt-4 grid gap-5 sm:grid-cols-3">
             <div>
               <p class="text-sm font-semibold text-[#b42318]">عبء المعلم والإدارة</p>
-              <p class="mt-1 text-xs leading-6 text-[#435755]">
+              <p class="mt-1 text-xs leading-6 text-[#3b4652]">
                 أسابيع من طباعة الاستمارات وتفريغها يدويًا مع احتمالية أخطاء تشابه الأسماء أو سقوط بعض الرغبات سهوًا.
               </p>
             </div>
             <div>
               <p class="text-sm font-semibold text-[#b42318]">حرج الطالب وضياع الوقت</p>
-              <p class="mt-1 text-xs leading-6 text-[#435755]">
+              <p class="mt-1 text-xs leading-6 text-[#3b4652]">
                 احتمال فقدان الورقة، وضيق وقت التفكير، والحرج عند تسليم الاستمارة أمام الزملاء داخل الفصل.
               </p>
             </div>
             <div>
               <p class="text-sm font-semibold text-[#b42318]">غياب الرؤية الإحصائية</p>
-              <p class="mt-1 text-xs leading-6 text-[#435755]">
+              <p class="mt-1 text-xs leading-6 text-[#3b4652]">
                 تأخر تقدير أعداد الشعب المطلوبة وتحديد الاحتياج من الكوادر التعليمية حتى انتهاء الفرز اليدوي.
               </p>
             </div>
@@ -422,43 +424,43 @@
 
         <!-- Comparison Table -->
         <div class="surface-card mb-6 overflow-hidden">
-          <div class="border-b border-[#e3eae7] bg-[#f8faf9] px-5 py-3.5">
-            <h3 class="text-sm font-bold text-[#112221] sm:text-base">مقارنة قبل وبعد تطبيق النظام</h3>
+          <div class="border-b border-[#dfdcd3] bg-[#f1efe9]/50 px-5 py-3.5">
+            <h3 class="text-sm font-bold text-[#141c24] sm:text-base">مقارنة قبل وبعد تطبيق النظام</h3>
           </div>
           <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-[#e3eae7] text-sm">
-              <thead class="bg-[#f8faf9] text-xs text-[#526563]">
+            <table class="min-w-full divide-y divide-[#dfdcd3] text-sm">
+              <thead class="bg-[#f9f8f4] text-xs text-[#5b6773]">
                 <tr>
                   <th class="px-5 py-3.5 text-right font-semibold">وجه المقارنة</th>
                   <th class="px-5 py-3.5 text-right font-semibold text-[#b42318]">الطريقة الورقية التقليدية</th>
-                  <th class="px-5 py-3.5 text-right font-semibold text-[#0d6b62]">النظام الرقمي الحالي</th>
+                  <th class="px-5 py-3.5 text-right font-semibold text-[#0f4c81]">النظام الرقمي الحالي</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#eef2f0]">
+              <tbody class="divide-y divide-[#eceae2]">
                 <tr>
-                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#112221]">الوقت والجهد</td>
-                  <td class="px-5 py-3.5 text-[#435755]">من 10 إلى 15 يومًا من الفرز اليدوي</td>
-                  <td class="px-5 py-3.5 font-medium text-[#09554e]">ثوانٍ لتسجيل الرغبة وفرز فوري للجميع</td>
+                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#141c24]">الوقت والجهد</td>
+                  <td class="px-5 py-3.5 text-[#3b4652]">من 10 إلى 15 يومًا من الفرز اليدوي</td>
+                  <td class="px-5 py-3.5 font-medium text-[#0b3a63]">ثوانٍ لتسجيل الرغبة وفرز فوري للجميع</td>
                 </tr>
                 <tr>
-                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#112221]">دقة التحقق</td>
-                  <td class="px-5 py-3.5 text-[#435755]">عرضة لتكرار الأسماء وأخطاء الهوية</td>
-                  <td class="px-5 py-3.5 font-medium text-[#09554e]">تحقق تلقائي بالرقم المدني ومنع التكرار</td>
+                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#141c24]">دقة التحقق</td>
+                  <td class="px-5 py-3.5 text-[#3b4652]">عرضة لتكرار الأسماء وأخطاء الهوية</td>
+                  <td class="px-5 py-3.5 font-medium text-[#0b3a63]">تحقق تلقائي بالرقم المدني ومنع التكرار</td>
                 </tr>
                 <tr>
-                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#112221]">الأثر البيئي</td>
-                  <td class="px-5 py-3.5 text-[#435755]">استهلاك مئات الأوراق والمطبوعات</td>
-                  <td class="px-5 py-3.5 font-medium text-[#09554e]">نظام لا ورقي بالكامل (Paperless)</td>
+                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#141c24]">الأثر البيئي</td>
+                  <td class="px-5 py-3.5 text-[#3b4652]">استهلاك مئات الأوراق والمطبوعات</td>
+                  <td class="px-5 py-3.5 font-medium text-[#0b3a63]">نظام لا ورقي بالكامل (Paperless)</td>
                 </tr>
                 <tr>
-                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#112221]">الإحصاءات واتخاذ القرار</td>
-                  <td class="px-5 py-3.5 text-[#435755]">لا تتوفر إلا بعد انتهاء جمع الأوراق</td>
-                  <td class="px-5 py-3.5 font-medium text-[#09554e]">مؤشرات وشريط توزيع حيّ ومحدّث لحظيًا</td>
+                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#141c24]">الإحصاءات واتخاذ القرار</td>
+                  <td class="px-5 py-3.5 text-[#3b4652]">لا تتوفر إلا بعد انتهاء جمع الأوراق</td>
+                  <td class="px-5 py-3.5 font-medium text-[#0b3a63]">مؤشرات وشريط توزيع حيّ ومحدّث لحظيًا</td>
                 </tr>
                 <tr>
-                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#112221]">مرونة التعديل</td>
-                  <td class="px-5 py-3.5 text-[#435755]">إجراءات ورقية ومراجعة الإدارة يدويًا</td>
-                  <td class="px-5 py-3.5 font-medium text-[#09554e]">تحديث مباشر قبل إغلاق فترة التسجيل</td>
+                  <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-[#141c24]">مرونة التعديل</td>
+                  <td class="px-5 py-3.5 text-[#3b4652]">إجراءات ورقية ومراجعة الإدارة يدويًا</td>
+                  <td class="px-5 py-3.5 font-medium text-[#0b3a63]">تحديث مباشر قبل إغلاق فترة التسجيل</td>
                 </tr>
               </tbody>
             </table>
@@ -468,43 +470,43 @@
         <!-- Teacher & Student Impact -->
         <div class="grid gap-6 md:grid-cols-2">
           <div class="surface-card p-6">
-            <h3 class="flex items-center gap-2.5 text-base font-bold text-[#112221]">
-              <i data-lucide="user-check" class="h-5 w-5 text-[#0d6b62]"></i>
+            <h3 class="flex items-center gap-2.5 text-base font-bold text-[#141c24]">
+              <i data-lucide="user-check" class="h-5 w-5 text-[#0f4c81]"></i>
               الأثر على المعلم والإدارة
             </h3>
-            <ul class="mt-4 space-y-3 text-sm leading-6 text-[#435755]">
+            <ul class="mt-4 space-y-3 text-sm leading-6 text-[#3b4652]">
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0d6b62]"></i>
-                <span><strong class="text-[#112221]">تفرّغ للعملية التربوية:</strong> تقليل الأعمال الروتينية لصالح الإرشاد الأكاديمي والتدريس.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0f4c81]"></i>
+                <span><strong class="text-[#141c24]">تفرّغ للعملية التربوية:</strong> تقليل الأعمال الروتينية لصالح الإرشاد الأكاديمي والتدريس.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0d6b62]"></i>
-                <span><strong class="text-[#112221]">تخطيط مبكر:</strong> وضوح أعداد الشعب لتوزيع الجداول والمعلمين دون ارتباك.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0f4c81]"></i>
+                <span><strong class="text-[#141c24]">تخطيط مبكر:</strong> وضوح أعداد الشعب لتوزيع الجداول والمعلمين دون ارتباك.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0d6b62]"></i>
-                <span><strong class="text-[#112221]">تقارير جاهزة:</strong> تصدير الكشوف النهائية بضغطة زر متى طُلبت.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#0f4c81]"></i>
+                <span><strong class="text-[#141c24]">تقارير جاهزة:</strong> تصدير الكشوف النهائية بضغطة زر متى طُلبت.</span>
               </li>
             </ul>
           </div>
 
           <div class="surface-card p-6">
-            <h3 class="flex items-center gap-2.5 text-base font-bold text-[#112221]">
-              <i data-lucide="sparkles" class="h-5 w-5 text-[#b4690e]"></i>
+            <h3 class="flex items-center gap-2.5 text-base font-bold text-[#141c24]">
+              <i data-lucide="sparkles" class="h-5 w-5 text-[#8b2635]"></i>
               الأثر على الطالب
             </h3>
-            <ul class="mt-4 space-y-3 text-sm leading-6 text-[#435755]">
+            <ul class="mt-4 space-y-3 text-sm leading-6 text-[#3b4652]">
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#b4690e]"></i>
-                <span><strong class="text-[#112221]">استقلالية القرار:</strong> وقت كافٍ للتفكير ومشاورة الأسرة بهدوء من المنزل.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#8b2635]"></i>
+                <span><strong class="text-[#141c24]">استقلالية القرار:</strong> وقت كافٍ للتفكير ومشاورة الأسرة بهدوء من المنزل.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#b4690e]"></i>
-                <span><strong class="text-[#112221]">خصوصية وراحة:</strong> تجنّب المقارنات أو الحرج عند إعلان الاختيار داخل الفصل.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#8b2635]"></i>
+                <span><strong class="text-[#141c24]">خصوصية وراحة:</strong> تجنّب المقارنات أو الحرج عند إعلان الاختيار داخل الفصل.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#b4690e]"></i>
-                <span><strong class="text-[#112221]">توثيق موثوق:</strong> إشعار فوري يؤكد حفظ الرغبة في سجل المدرسة الرسمي.</span>
+                <i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-[#8b2635]"></i>
+                <span><strong class="text-[#141c24]">توثيق موثوق:</strong> إشعار فوري يؤكد حفظ الرغبة في سجل المدرسة الرسمي.</span>
               </li>
             </ul>
           </div>
@@ -513,49 +515,49 @@
 
       <!-- 5. KPIs (Clean open divided strip) -->
       <section id="metrics" class="mb-16 scroll-mt-32">
-        <div class="mb-7 border-b border-[#d9e1de] pb-4">
-          <h2 class="text-2xl font-bold text-[#112221] sm:text-3xl">مؤشرات قياس النجاح</h2>
-          <p class="mt-1.5 text-sm text-[#435755] sm:text-base">
+        <div class="mb-7 border-b border-[#dfdcd3] pb-4">
+          <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">مؤشرات قياس النجاح</h2>
+          <p class="mt-1.5 text-sm text-[#3b4652] sm:text-base">
             معايير كمية تقيس كفاءة النظام داخل البيئة المدرسية.
           </p>
         </div>
 
-        <div class="surface-card grid divide-y divide-[#e3eae7] sm:grid-cols-2 sm:divide-y-0 sm:divide-x sm:divide-x-reverse lg:grid-cols-4">
+        <div class="surface-card grid divide-y divide-[#dfdcd3] sm:grid-cols-2 sm:divide-y-0 sm:divide-x sm:divide-x-reverse lg:grid-cols-4">
           <div class="p-6">
-            <p class="tabular-nums text-3xl font-bold text-[#0d6b62]">100%</p>
-            <h3 class="mt-2 text-sm font-bold text-[#112221]">معدل التحول الرقمي</h3>
-            <p class="mt-1 text-xs leading-6 text-[#667876]">إنجاز كامل بدون معاملات أو طباعة ورقية.</p>
+            <p class="tabular-nums text-3xl font-bold text-[#0f4c81]">100%</p>
+            <h3 class="mt-2 text-sm font-bold text-[#141c24]">معدل التحول الرقمي</h3>
+            <p class="mt-1 text-xs leading-6 text-[#5b6773]">إنجاز كامل بدون معاملات أو طباعة ورقية.</p>
           </div>
           <div class="p-6">
-            <p class="tabular-nums text-3xl font-bold text-[#0d6b62]">0%</p>
-            <h3 class="mt-2 text-sm font-bold text-[#112221]">أخطاء التكرار</h3>
-            <p class="mt-1 text-xs leading-6 text-[#667876]">تحقق صارم يمنع ازدواجية الأرقام المدنية.</p>
+            <p class="tabular-nums text-3xl font-bold text-[#0f4c81]">0%</p>
+            <h3 class="mt-2 text-sm font-bold text-[#141c24]">أخطاء التكرار</h3>
+            <p class="mt-1 text-xs leading-6 text-[#5b6773]">تحقق صارم يمنع ازدواجية الأرقام المدنية.</p>
           </div>
           <div class="p-6">
-            <p class="tabular-nums text-3xl font-bold text-[#b4690e]">95%</p>
-            <h3 class="mt-2 text-sm font-bold text-[#112221]">توفير الوقت</h3>
-            <p class="mt-1 text-xs leading-6 text-[#667876]">تقليص زمن الفرز من أسابيع إلى ثوانٍ معدودة.</p>
+            <p class="tabular-nums text-3xl font-bold text-[#8b2635]">95%</p>
+            <h3 class="mt-2 text-sm font-bold text-[#141c24]">توفير الوقت</h3>
+            <p class="mt-1 text-xs leading-6 text-[#5b6773]">تقليص زمن الفرز من أسابيع إلى ثوانٍ معدودة.</p>
           </div>
           <div class="p-6">
-            <p class="tabular-nums text-3xl font-bold text-[#b4690e]"><span dir="ltr">+98%</span></p>
-            <h3 class="mt-2 text-sm font-bold text-[#112221]">رضا المستخدمين</h3>
-            <p class="mt-1 text-xs leading-6 text-[#667876]">سهولة الاستخدام للطلاب وأولياء الأمور والإدارة.</p>
+            <p class="tabular-nums text-3xl font-bold text-[#8b2635]"><span dir="ltr">+98%</span></p>
+            <h3 class="mt-2 text-sm font-bold text-[#141c24]">رضا المستخدمين</h3>
+            <p class="mt-1 text-xs leading-6 text-[#5b6773]">سهولة الاستخدام للطلاب وأولياء الأمور والإدارة.</p>
           </div>
         </div>
       </section>
 
       <!-- Closing CTA -->
-      <section class="no-print overflow-hidden rounded-2xl border border-[#d9e1de] bg-white p-7 text-center sm:p-10">
-        <h3 class="text-2xl font-bold text-[#112221] sm:text-3xl">جاهز لبدء استخدام النظام؟</h3>
-        <p class="mx-auto mt-2 max-w-xl text-sm leading-7 text-[#435755]">
+      <section class="no-print overflow-hidden rounded-xl border border-[#dfdcd3] bg-white p-7 text-center sm:p-10">
+        <h3 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">جاهز لبدء استخدام النظام؟</h3>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-7 text-[#3b4652]">
           انتقل مباشرة إلى بوابة الطالب لتسجيل الرغبة، أو افتح لوحة التحكم لإدارة كشوف المدرسة.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a href="index.html" class="inline-flex h-12 items-center gap-2 rounded-xl bg-[#0d6b62] px-6 text-sm font-semibold text-white transition hover:bg-[#09554e]">
+          <a href="index.html" class="inline-flex h-12 items-center gap-2 rounded-lg bg-[#141c24] px-6 text-sm font-semibold text-white transition hover:bg-[#0f4c81]">
             <i data-lucide="compass" class="h-4 w-4"></i>
             الانتقال إلى بوابة الطالب
           </a>
-          <a href="admin-login.html" class="inline-flex h-12 items-center gap-2 rounded-xl border border-[#c4cfcb] bg-white px-5 text-sm font-semibold text-[#112221] transition hover:border-[#0d6b62] hover:text-[#0d6b62]">
+          <a href="admin-login.html" class="inline-flex h-12 items-center gap-2 rounded-lg border border-[#c5c0b4] bg-white px-5 text-sm font-semibold text-[#141c24] transition hover:border-[#0f4c81] hover:text-[#0f4c81]">
             <i data-lucide="shield" class="h-4 w-4"></i>
             تسجيل دخول الإدارة
           </a>
@@ -563,18 +565,18 @@
       </section>
     </main>
 
-    <footer class="border-t border-[#d9e1de] bg-white/80 py-6 text-xs text-[#667876]">
+    <footer class="border-t border-[#dfdcd3] bg-[#f1efe9]/60 py-6 text-xs text-[#5b6773]">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex items-center gap-2.5">
-          <img class="school-logo h-7 w-7 rounded-lg border border-[#d9e1de] object-contain p-0.5" src="assets/logo.svg" alt="شعار المدرسة" />
-          <span class="school-name font-semibold text-[#112221]"></span>
+          <img class="school-logo h-7 w-7 rounded-md border border-[#dfdcd3] bg-white object-contain p-0.5" src="assets/logo.svg" alt="شعار المدرسة" />
+          <span class="school-name font-semibold text-[#141c24]"></span>
           <span>— نظام اختيار الشعبة الدراسية</span>
         </div>
         <p>مشروع تقني تعليمي مدعوم بالذكاء الاصطناعي</p>
       </div>
     </footer>
 
-    <script src="js/shared.js?v=20261225"></script>
+    <script src="js/shared.js?v=20261226"></script>
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
         window.lucide?.createIcons();

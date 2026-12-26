@@ -65,10 +65,10 @@ function setToken(token) {
 function showAlert(target, type, message, details = []) {
   if (!target) return;
   const palette = {
-    success: "border-[#b6dbd6] bg-[#e6f3f1] text-[#09554e]",
+    success: "border-[#b8cfe4] bg-[#eef4fa] text-[#0b3a63]",
     error: "border-[#fecdca] bg-[#fef3f2] text-[#b42318]",
-    info: "border-[#d5dedb] bg-[#f8faf9] text-[#3b4f4d]",
-    warning: "border-[#ebd1ab] bg-[#fcf3e6] text-[#834b09]"
+    info: "border-[#dfdcd3] bg-[#f9f8f4] text-[#3b4652]",
+    warning: "border-[#e3bcc2] bg-[#faeff1] text-[#6d1d29]"
   };
   const icons = {
     success: "check-circle-2",

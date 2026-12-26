@@ -64,13 +64,13 @@ function updateCurrentTrackPill(track) {
   pill.classList.remove("hidden");
   if (track === "علمي") {
     pill.textContent = "اختيارك المسجل: علمي";
-    pill.className = "rounded-full border border-[#b6dbd6] bg-[#e6f3f1] px-3 py-0.5 text-xs font-semibold text-[#0d6b62]";
+    pill.className = "rounded-md border border-[#b8cfe4] bg-[#eef4fa] px-3 py-1 text-xs font-semibold text-[#0f4c81]";
   } else if (track === "أدبي") {
     pill.textContent = "اختيارك المسجل: أدبي";
-    pill.className = "rounded-full border border-[#ebd1ab] bg-[#fcf3e6] px-3 py-0.5 text-xs font-semibold text-[#834b09]";
+    pill.className = "rounded-md border border-[#e3bcc2] bg-[#faeff1] px-3 py-1 text-xs font-semibold text-[#8b2635]";
   } else {
     pill.textContent = "لم يتم تحديد مسار بعد";
-    pill.className = "rounded-full border border-[#d5dedb] bg-[#f4f6f5] px-3 py-0.5 text-xs font-semibold text-[#526563]";
+    pill.className = "rounded-md border border-[#dfdcd3] bg-[#f9f8f4] px-3 py-1 text-xs font-semibold text-[#5b6773]";
   }
 }
 

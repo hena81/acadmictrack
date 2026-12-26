@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f6f5" />
+    <meta name="theme-color" content="#f9f8f4" />
     <title>تسجيل دخول الإدارة</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
       tailwind = {
         config: {
           theme: {
             extend: {
               fontFamily: {
-                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"]
+                sans: ["IBM Plex Sans Arabic", "Tahoma", "Arial", "sans-serif"],
+                display: ["Amiri", "IBM Plex Sans Arabic", "Georgia", "serif"]
               }
             }
           }
@@ -23,37 +24,38 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/theme.css?v=20261225" />
+    <link rel="stylesheet" href="css/theme.css?v=20261226" />
   </head>
-  <body class="min-h-screen font-sans text-[#112221]">
+  <body class="min-h-screen font-sans text-[#141c24]">
     <a href="#main-content" class="skip-link">تخطي إلى نموذج تسجيل الدخول</a>
 
-    <main class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+    <main class="grid min-h-screen lg:grid-cols-[1.02fr_1fr]">
       <!-- Right (RTL start): Academic brand panel -->
-      <aside class="relative hidden overflow-hidden bg-[#0b4f49] p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div
-          class="pointer-events-none absolute inset-0 opacity-20"
-          style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 26px 26px;"
-          aria-hidden="true"
-        ></div>
+      <aside class="relative hidden overflow-hidden bg-[#141c24] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <!-- Crisp architectural accent rules -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 flex h-1.5" aria-hidden="true">
+          <div class="w-1/2 bg-[#0f4c81]"></div>
+          <div class="w-1/2 bg-[#8b2635]"></div>
+        </div>
+
         <div class="relative z-10 flex items-center gap-3.5">
-          <img class="school-logo h-14 w-14 rounded-2xl border border-white/20 bg-white object-contain p-1.5" width="56" height="56" src="assets/logo.svg" alt="شعار المدرسة" />
+          <img class="school-logo h-14 w-14 rounded-lg border border-white/15 bg-white object-contain p-1.5" width="56" height="56" src="assets/logo.svg" alt="شعار المدرسة" />
           <div>
             <h1 class="school-name text-xl font-bold text-white"></h1>
-            <p class="text-sm text-[#c8e6e2]">نظام اختيار الشعبة الدراسية</p>
+            <p class="text-sm text-[#b7c2cd]">نظام اختيار الشعبة الدراسية</p>
           </div>
         </div>
 
-        <div class="relative z-10 max-w-md space-y-4">
-          <h2 class="text-3xl font-bold leading-snug text-white">
+        <div class="relative z-10 max-w-md space-y-5 border-r-2 border-[#0f4c81] pr-5">
+          <h2 class="font-display text-3xl font-bold leading-snug text-white sm:text-4xl">
             إدارة دقيقة لاختيارات الطلاب وتوزيع المسارات
           </h2>
-          <p class="text-sm leading-7 text-[#d8ece9]">
+          <p class="text-sm leading-7 text-[#cfd8e0]">
             تابع نسب الإقبال بين الشعبتين العلمية والأدبية، واستورد قوائم الطلاب من Excel أو صدّر التقارير مباشرة من لوحة التحكم.
           </p>
         </div>
 
-        <div class="relative z-10 flex items-center gap-5 text-xs text-[#c8e6e2]">
+        <div class="relative z-10 flex items-center gap-6 border-t border-white/10 pt-6 text-xs text-[#b7c2cd]">
           <a href="index.html" class="inline-flex items-center gap-1.5 transition hover:text-white">
             <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
             العودة إلى بوابة الطالب
@@ -66,70 +68,77 @@
       <section id="main-content" class="academic-canvas flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
         <div class="animate-enter mx-auto w-full max-w-md">
           <a href="index.html" class="mb-7 flex items-center gap-3 lg:hidden">
-            <img class="school-logo h-12 w-12 rounded-xl border border-[#d5dedb] bg-white object-contain p-1" width="48" height="48" src="assets/logo.svg" alt="شعار المدرسة" />
+            <img class="school-logo h-12 w-12 rounded-lg border border-[#dfdcd3] bg-white object-contain p-1" width="48" height="48" src="assets/logo.svg" alt="شعار المدرسة" />
             <div>
-              <h1 class="school-name text-lg font-bold text-[#112221]"></h1>
-              <p class="text-xs text-[#526563]">لوحة التحكم الإدارية</p>
+              <h1 class="school-name text-lg font-bold text-[#141c24]"></h1>
+              <p class="text-xs text-[#5b6773]">لوحة التحكم الإدارية</p>
             </div>
           </a>
 
-          <div class="surface-card p-6 sm:p-8">
-            <div class="mb-6">
-              <h2 class="text-2xl font-bold text-[#112221]">تسجيل دخول الإدارة</h2>
-              <p class="mt-1.5 text-sm text-[#526563]">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
+          <div class="surface-card overflow-hidden">
+            <div class="flex h-1 w-full" aria-hidden="true">
+              <div class="w-1/2 bg-[#0f4c81]"></div>
+              <div class="w-1/2 bg-[#8b2635]"></div>
             </div>
 
-            <form id="loginForm" class="space-y-4" novalidate>
-              <label class="block" for="usernameInput">
-                <span class="mb-2 block text-sm font-semibold text-[#112221]">اسم المستخدم</span>
-                <input
-                  id="usernameInput"
-                  name="username"
-                  type="text"
-                  autocomplete="username"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  class="h-12 w-full rounded-xl border border-[#b9c6c2] bg-white px-4 text-sm text-[#112221] placeholder:text-[#667876] transition"
-                  placeholder="admin"
-                />
-              </label>
-              <label class="block" for="passwordInput">
-                <span class="mb-2 block text-sm font-semibold text-[#112221]">كلمة المرور</span>
-                <div class="relative">
-                  <input
-                    id="passwordInput"
-                    name="password"
-                    type="password"
-                    autocomplete="current-password"
-                    class="h-12 w-full rounded-xl border border-[#b9c6c2] bg-white pl-12 pr-4 text-sm text-[#112221] placeholder:text-[#667876] transition"
-                    placeholder="••••••••"
-                  />
-                  <button
-                    type="button"
-                    id="togglePasswordButton"
-                    class="absolute left-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#526563] transition hover:bg-[#edf1ef] hover:text-[#112221]"
-                    aria-label="إظهار كلمة المرور"
-                    aria-pressed="false"
-                  >
-                    <i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </label>
-              <button
-                id="loginButton"
-                type="submit"
-                class="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0d6b62] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#09554e] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <i data-lucide="log-in" class="h-4 w-4" aria-hidden="true"></i>
-                دخول
-              </button>
-            </form>
+            <div class="p-6 sm:p-8">
+              <div class="mb-6">
+                <h2 class="font-display text-2xl font-bold text-[#141c24] sm:text-3xl">تسجيل دخول الإدارة</h2>
+                <p class="mt-1.5 text-sm text-[#5b6773]">أدخل بيانات حسابك للوصول إلى لوحة التحكم.</p>
+              </div>
 
-            <div id="loginAlert" class="mt-5" aria-live="polite" aria-atomic="true"></div>
+              <form id="loginForm" class="space-y-4" novalidate>
+                <label class="block" for="usernameInput">
+                  <span class="mb-2 block text-sm font-semibold text-[#141c24]">اسم المستخدم</span>
+                  <input
+                    id="usernameInput"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    class="h-12 w-full rounded-lg border border-[#c5c0b4] bg-white px-4 text-sm text-[#141c24] placeholder:text-[#74808c] transition"
+                    placeholder="admin"
+                  />
+                </label>
+                <label class="block" for="passwordInput">
+                  <span class="mb-2 block text-sm font-semibold text-[#141c24]">كلمة المرور</span>
+                  <div class="relative">
+                    <input
+                      id="passwordInput"
+                      name="password"
+                      type="password"
+                      autocomplete="current-password"
+                      class="h-12 w-full rounded-lg border border-[#c5c0b4] bg-white pl-12 pr-4 text-sm text-[#141c24] placeholder:text-[#74808c] transition"
+                      placeholder="••••••••"
+                    />
+                    <button
+                      type="button"
+                      id="togglePasswordButton"
+                      class="absolute left-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#5b6773] transition hover:bg-[#f1efe9] hover:text-[#141c24]"
+                      aria-label="إظهار كلمة المرور"
+                      aria-pressed="false"
+                    >
+                      <i data-lucide="eye" class="h-4 w-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </label>
+                <button
+                  id="loginButton"
+                  type="submit"
+                  class="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#141c24] px-5 text-sm font-semibold text-white transition hover:bg-[#0f4c81] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <i data-lucide="log-in" class="h-4 w-4" aria-hidden="true"></i>
+                  دخول
+                </button>
+              </form>
+
+              <div id="loginAlert" class="mt-5" aria-live="polite" aria-atomic="true"></div>
+            </div>
           </div>
 
           <div class="mt-5 text-center lg:hidden">
-            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#3b4f4d] hover:text-[#0d6b62]">
+            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#3b4652] hover:text-[#0f4c81]">
               <i data-lucide="arrow-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
               العودة إلى بوابة الطالب
             </a>
@@ -138,7 +147,7 @@
       </section>
     </main>
 
-    <script src="js/shared.js?v=20261225"></script>
-    <script src="js/admin-login.js?v=20261225"></script>
+    <script src="js/shared.js?v=20261226"></script>
+    <script src="js/admin-login.js?v=20261226"></script>
   </body>
 </html>

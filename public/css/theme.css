@@ -1,29 +1,36 @@
 :root {
-  --bg-canvas: #f4f6f5;
+  --bg-canvas: #f9f8f4;
   --bg-surface: #ffffff;
-  --bg-subtle: #edf1ef;
-  --ink: #112221;
-  --ink-secondary: #3b4f4d;
-  --ink-muted: #526563;
-  --line: #d5dedb;
-  --line-strong: #b9c6c2;
+  --bg-subtle: #f1efe9;
+  --bg-recessed: #e8e5dc;
 
-  --science: #0d6b62;
-  --science-hover: #09554e;
-  --science-soft: #e6f3f1;
-  --science-border: #b6dbd6;
+  --ink: #141c24;
+  --ink-secondary: #3b4652;
+  --ink-muted: #5b6773;
 
-  --arts: #a15c0b;
-  --arts-hover: #834b09;
-  --arts-soft: #fcf3e6;
-  --arts-border: #ebd1ab;
+  --line: #dfdcd3;
+  --line-strong: #c5c0b4;
+
+  --science: #0f4c81;
+  --science-hover: #0b3a63;
+  --science-soft: #eef4fa;
+  --science-border: #b8cfe4;
+
+  --arts: #8b2635;
+  --arts-hover: #6d1d29;
+  --arts-soft: #faeff1;
+  --arts-border: #e3bcc2;
 
   --danger: #b42318;
   --danger-soft: #fef3f2;
   --danger-border: #fecdca;
 
-  --shadow-card: 0 1px 2px rgba(17, 34, 33, 0.04), 0 8px 24px -12px rgba(17, 34, 33, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(13, 107, 98, 0.18);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --shadow-sheet: 0 1px 2px rgba(20, 28, 36, 0.04), 0 12px 28px -16px rgba(20, 28, 36, 0.1);
+  --shadow-focus: 0 0 0 3px rgba(15, 76, 129, 0.18);
 }
 
 html {
@@ -33,13 +40,17 @@ html {
   scroll-padding-top: 6.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: rgba(13, 107, 98, 0.12);
+  -webkit-tap-highlight-color: rgba(15, 76, 129, 0.12);
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--ink);
   overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
 }
 
 button,
@@ -54,11 +65,10 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+/* Subtle architectural paper canvas — no cliché dot grids */
 .academic-canvas {
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(rgba(13, 107, 98, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: linear-gradient(to bottom, rgba(20, 28, 36, 0.015) 0%, transparent 180px);
 }
 
 .tabular-nums {
@@ -72,12 +82,12 @@ h1, h2, h3 {
   right: 0.75rem;
   z-index: 60;
   padding: 0.625rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--science);
+  border-radius: var(--radius-md);
+  background: var(--ink);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 0 8px 20px rgba(17, 34, 33, 0.22);
+  box-shadow: 0 8px 20px rgba(20, 28, 36, 0.22);
   transform: translateY(-200%);
   transition: transform 160ms ease;
 }
@@ -88,12 +98,18 @@ h1, h2, h3 {
   outline-offset: 2px;
 }
 
-/* Surfaces */
+/* Structured paper surfaces */
 .surface-card {
   background: var(--bg-surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sheet);
+}
+
+.ledger-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 /* Accessible focus: visible for keyboard users, clean on mouse click */
@@ -118,8 +134,8 @@ textarea:focus-visible {
   align-items: flex-start;
   gap: 0.875rem;
   width: 100%;
-  padding: 1rem 1.125rem;
-  border-radius: 14px;
+  padding: 1.0625rem 1.125rem;
+  border-radius: var(--radius-md);
   border: 1.5px solid var(--line);
   background: var(--bg-surface);
   text-align: right;
@@ -129,19 +145,19 @@ textarea:focus-visible {
 
 .track-card:hover {
   border-color: var(--line-strong);
-  background: #fafcfb;
+  background: #fcfbf8;
 }
 
 .track-card[data-track="علمي"][aria-pressed="true"] {
   border-color: var(--science);
   background: var(--science-soft);
-  box-shadow: 0 0 0 3px rgba(13, 107, 98, 0.14);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
 }
 
 .track-card[data-track="أدبي"][aria-pressed="true"] {
   border-color: var(--arts);
   background: var(--arts-soft);
-  box-shadow: 0 0 0 3px rgba(161, 92, 11, 0.14);
+  box-shadow: 0 0 0 3px rgba(139, 38, 53, 0.14);
 }
 
 .track-card .track-check {
@@ -153,7 +169,7 @@ textarea:focus-visible {
   height: 1.375rem;
   border-radius: 9999px;
   border: 1.5px solid var(--line-strong);
-  background: #fff;
+  background: #ffffff;
   color: transparent;
   flex-shrink: 0;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
@@ -162,21 +178,21 @@ textarea:focus-visible {
 .track-card[data-track="علمي"][aria-pressed="true"] .track-check {
   border-color: var(--science);
   background: var(--science);
-  color: #fff;
+  color: #ffffff;
 }
 
 .track-card[data-track="أدبي"][aria-pressed="true"] .track-check {
   border-color: var(--arts);
   background: var(--arts);
-  color: #fff;
+  color: #ffffff;
 }
 
-/* Dashboard tab pill container */
+/* Dashboard tab rail */
 .tab-rail {
   background: var(--bg-subtle);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 5px;
+  border-radius: var(--radius-md);
+  padding: 4px;
 }
 
 /* Filter chips for students table */
@@ -186,7 +202,7 @@ textarea:focus-visible {
   gap: 0.375rem;
   height: 2.125rem;
   padding: 0 0.75rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--bg-surface);
   color: var(--ink-secondary);
@@ -204,6 +220,12 @@ textarea:focus-visible {
 }
 
 .filter-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.filter-chip[data-filter="علمي"][aria-pressed="true"] {
   border-color: var(--science);
   background: var(--science);
   color: #ffffff;
@@ -225,7 +247,7 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
   padding: 0.0625rem 0.4rem;
   border-radius: 9999px;
-  background: rgba(17, 34, 33, 0.07);
+  background: rgba(20, 28, 36, 0.07);
   font-size: 0.6875rem;
 }
 
@@ -238,7 +260,7 @@ textarea:focus-visible {
 @keyframes surface-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -247,7 +269,7 @@ textarea:focus-visible {
 }
 
 .animate-enter {
-  animation: surface-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: surface-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Subtle spinner for loading buttons */
@@ -269,7 +291,7 @@ textarea:focus-visible {
 
 /* Alert entry */
 .alert-enter {
-  animation: surface-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: surface-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Subtle horizontal scrollbar hiding for nav strips */
